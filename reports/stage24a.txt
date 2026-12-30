@@ -1,0 +1,148 @@
+SET
+SET
+                         flag                          | orders | pct_of_population 
+-------------------------------------------------------+--------+-------------------
+ ANY flag (distinct union)                             |   1375 |             1.426
+ flag 1: carrier handoff at/before approval            |   1350 |             1.400
+ flag 2: delivery at/before approval                   |     61 |             0.063
+ flag 3: delivery before carrier handoff               |     23 |             0.024
+ flag 4: estimated day before approval day             |      4 |             0.004
+ flag 5: missing carrier handoff (approved, delivered) |      1 |             0.001
+(6 rows)
+
+ flag_early_handoff | flag_early_delivery | flag_reversed | flag_early_promise | flag_missing_handoff | orders 
+--------------------+---------------------+---------------+--------------------+----------------------+--------
+ t                  | f                   | f             | f                  | f                    |   1289
+ t                  | t                   | f             | f                  | f                    |     58
+ f                  | f                   | t             | f                  | f                    |     23
+ t                  | t                   | f             | t                  | f                    |      3
+ f                  | f                   | f             | f                  | t                    |      1
+ f                  | f                   | f             | t                  | f                    |      1
+(6 rows)
+
+               comparison               | exactly_at_approval | strictly_before_approval 
+----------------------------------------+---------------------+--------------------------
+ carrier handoff vs approval            |                   0 |                     1350
+ customer delivery vs approval          |                   0 |                       61
+ estimated delivery day vs approval day |                   2 |                        4
+(3 rows)
+
+               anomaly_group               | orders_measured | min_minutes | median_minutes | p90_minutes | p95_minutes | p99_minutes | max_minutes | min_hours | median_hours | p90_hours | p95_hours | p99_hours | max_hours 
+-------------------------------------------+-----------------+-------------+----------------+-------------+-------------+-------------+-------------+-----------+--------------+-----------+-----------+-----------+-----------
+ flag 1: handoff at/before approval        |            1350 |         0.4 |         1029.6 |      3089.4 |      5037.1 |      9957.1 |    246555.4 |      0.01 |        17.16 |     51.49 |     83.95 |    165.95 |   4109.26
+ flag 2: delivery at/before approval       |              61 |         5.3 |         1489.4 |      7012.8 |      7277.4 |      8413.9 |     10065.1 |      0.09 |        24.82 |    116.88 |    121.29 |    140.23 |    167.75
+ flag 3: delivery before carrier handoff   |              23 |        23.3 |         2391.9 |      9985.4 |     11243.0 |     20575.3 |     23178.5 |      0.39 |        39.86 |    166.42 |    187.38 |    342.92 |    386.31
+ flag 4: estimated day before approval day |               4 |      1440.0 |         6480.0 |      8208.0 |      8424.0 |      8596.8 |      8640.0 |     24.00 |       108.00 |    136.80 |    140.40 |    143.28 |    144.00
+(4 rows)
+
+ purchase_month | orders | flagged_orders | flag_pct 
+----------------+--------+----------------+----------
+ 2016-09        |      1 |              0 |    0.000
+ 2016-10        |    265 |              4 |    1.509
+ 2016-12        |      1 |              0 |    0.000
+ 2017-01        |    748 |              1 |    0.134
+ 2017-02        |   1641 |              3 |    0.183
+ 2017-03        |   2546 |              1 |    0.039
+ 2017-04        |   2303 |             24 |    1.042
+ 2017-05        |   3545 |             15 |    0.423
+ 2017-06        |   3135 |              5 |    0.159
+ 2017-07        |   3872 |             31 |    0.801
+ 2017-08        |   4193 |              3 |    0.072
+ 2017-09        |   4150 |             14 |    0.337
+ 2017-10        |   4478 |              0 |    0.000
+ 2017-11        |   7288 |              1 |    0.014
+ 2017-12        |   5513 |              5 |    0.091
+ 2018-01        |   7069 |             24 |    0.340
+ 2018-02        |   6555 |             12 |    0.183
+ 2018-03        |   7003 |              2 |    0.029
+ 2018-04        |   6798 |            389 |    5.722
+ 2018-05        |   6749 |             68 |    1.008
+ 2018-06        |   6096 |            123 |    2.018
+ 2018-07        |   6156 |            563 |    9.146
+ 2018-08        |   6351 |             87 |    1.370
+(23 rows)
+
+ purchase_year | orders | flagged_orders | flag_pct 
+---------------+--------+----------------+----------
+          2016 |    267 |              4 |    1.498
+          2017 |  43412 |            103 |    0.237
+          2018 |  52777 |           1268 |    2.403
+(3 rows)
+
+ customer_state | orders | flagged_orders | flag_pct 
+----------------+--------+----------------+----------
+ SP             |  40489 |            588 |    1.452
+ MG             |  11351 |            165 |    1.454
+ RJ             |  12348 |            138 |    1.118
+ RS             |   5342 |             82 |    1.535
+ PR             |   4923 |             81 |    1.645
+ SC             |   3546 |             54 |    1.523
+ BA             |   3256 |             46 |    1.413
+ DF             |   2080 |             39 |    1.875
+ GO             |   1957 |             36 |    1.840
+ ES             |   1995 |             27 |    1.353
+ PE             |   1593 |             20 |    1.255
+ CE             |   1278 |             19 |    1.487
+ MT             |    886 |             15 |    1.693
+ MA             |    716 |             12 |    1.676
+ PA             |    946 |             10 |    1.057
+ PB             |    517 |              8 |    1.547
+ RN             |    474 |              7 |    1.477
+ PI             |    476 |              7 |    1.471
+ MS             |    701 |              5 |    0.713
+ TO             |    274 |              4 |    1.460
+ AL             |    397 |              4 |    1.008
+ AC             |     80 |              3 |    3.750
+ SE             |    335 |              2 |    0.597
+ RR             |     41 |              1 |    2.439
+ AM             |    145 |              1 |    0.690
+ RO             |    243 |              1 |    0.412
+ AP             |     67 |              0 |    0.000
+(27 rows)
+
+            cohort            | orders | late_orders | on_time_orders | late_pct 
+------------------------------+--------+-------------+----------------+----------
+ flagged (>=1 timing anomaly) |   1375 |          26 |           1349 |    1.891
+ unflagged                    |  95081 |        6508 |          88573 |    6.845
+(2 rows)
+
+            cohort            | orders | avg_item_count | median_item_count | avg_total_price | avg_total_freight | avg_total_paid | avg_approval_delay_hours 
+------------------------------+--------+----------------+-------------------+-----------------+-------------------+----------------+--------------------------
+ flagged (>=1 timing anomaly) |   1375 |          1.159 |               1.0 |          127.60 |             23.68 |         151.26 |                    53.74
+ unflagged                    |  95081 |          1.142 |               1.0 |          137.18 |             22.77 |         159.98 |                     9.65
+(2 rows)
+
+                   flag                    | flagged_orders | late_among_flagged | late_pct_flagged | unflagged_orders | late_among_unflagged | late_pct_unflagged 
+-------------------------------------------+----------------+--------------------+------------------+------------------+----------------------+--------------------
+ flag 1: handoff at/before approval        |           1350 |                 24 |            1.778 |            95106 |                 6510 |              6.845
+ flag 2: delivery at/before approval       |             61 |                  1 |            1.639 |            96395 |                 6533 |              6.777
+ flag 3: delivery before carrier handoff   |             23 |                  0 |            0.000 |            96433 |                 6534 |              6.776
+ flag 4: estimated day before approval day |              4 |                  2 |           50.000 |            96452 |                 6532 |              6.772
+ flag 5: missing carrier handoff           |              1 |                  1 |          100.000 |            96455 |                 6533 |              6.773
+(5 rows)
+
+                        scenario                        | remaining_orders | excluded_orders | remaining_late_orders | late_delivery_pct | observations_lost_pct 
+--------------------------------------------------------+------------------+-----------------+-----------------------+-------------------+-----------------------
+ A: retain all comparable approved orders               |            96456 |               0 |                  6534 |             6.774 |                 0.000
+ B: exclude orders already delivered at/before approval |            96395 |              61 |                  6533 |             6.777 |                 0.063
+ C: exclude orders handed to carrier at/before approval |            95106 |            1350 |                  6510 |             6.845 |                 1.400
+ D: exclude distinct union of all five anomaly groups   |            95081 |            1375 |                  6508 |             6.845 |                 1.426
+(4 rows)
+
+                           label                            | observed | expected | ok | overall_status 
+------------------------------------------------------------+----------+----------+----+----------------
+ comparable deliveries (dates valid, approval not required) |    96470 |    96470 | t  | PASS
+ comparable deliveries with approval                        |    96456 |    96456 | t  | PASS
+ delivered orders                                           |    96478 |    96478 | t  | PASS
+ distinct orders with >=1 timing flag (distinct union)      |     1375 |     1375 | t  | PASS
+ flag 1: handoff at/before approval                         |     1350 |     1350 | t  | PASS
+ flag 2: delivery at/before approval                        |       61 |       61 | t  | PASS
+ flag 3: delivery before carrier handoff                    |       23 |       23 | t  | PASS
+ flag 4: estimated day before approval day                  |        4 |        4 | t  | PASS
+ flag 5: missing carrier handoff (approved, delivered)      |        1 |        1 | t  | PASS
+ late deliveries among comparable with approval             |     6534 |     6534 | t  | PASS
+ late delivery rate among comparable with approval (pct)    |    6.774 |    6.774 | t  | PASS
+ raw.orders rows                                            |    99441 |    99441 | t  | PASS
+ total raw records across the 9 tables                      |  1550922 |  1550922 | t  | PASS
+(13 rows)
+

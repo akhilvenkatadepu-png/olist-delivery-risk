@@ -1,0 +1,17 @@
+OLIST | Stage 8A | Frozen V1 reproducibility
+Python 3.12.10 | numpy 2.6.0 | scikit-learn 1.8.0
+test_01_frozen_sources_and_plan (__main__.FrozenEvaluation.test_01_frozen_sources_and_plan) ... ok
+test_02_mlflow_artifact_copies (__main__.FrozenEvaluation.test_02_mlflow_artifact_copies) ... ok
+test_03_approval_inputs_only (__main__.FrozenEvaluation.test_03_approval_inputs_only) ... ok
+test_04_independent_logistic_calculation (__main__.FrozenEvaluation.test_04_independent_logistic_calculation) ... ok
+test_05_ties_preserve_capacity (__main__.FrozenEvaluation.test_05_ties_preserve_capacity) ... ok
+test_06_invalid_scores_rejected (__main__.FrozenEvaluation.test_06_invalid_scores_rejected) ... ok
+test_07_pending_outcomes_and_bounds (__main__.FrozenEvaluation.test_07_pending_outcomes_and_bounds) ... ok
+test_08_report_arithmetic_and_rejection (__main__.FrozenEvaluation.test_08_report_arithmetic_and_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.017s
+
+OK
+PASS | Replay matched the archived report for 12,516 orders and 1,252 review slots.
+V1 remains rejected. No fitting, policy changes, or independent V2 test.

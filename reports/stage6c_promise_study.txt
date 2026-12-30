@@ -1,0 +1,41 @@
+OLIST | Stage 6C | Promise-window development study
+Exploratory after the original holdout diagnosis. No independent V2 evaluation.
+Assumption: the exported date is the original promise known at approval.
+The data do not establish that the promise was never revised. Production use stays blocked.
+days = log(1 + calendar days remaining at approval). Actual delivery is never a predictor.
+Matching fixed C within each pair: Timing 1, Geo 0.01. Training-only transformations.
+Monthly top 10% of retrospective eligible approvals. Label masking matches Stage 5D.
+Fit7 and Eval7 count orders with 0-7 days remaining. Percentages show their shares.
+
+Month      Fit   Fit7   Fit7%    Eval  Eval7  Eval7%  Pending    K
+2017-10   22165     14   0.06%    4441      3   0.07%      33   444
+2017-11   26319     14   0.05%    7149      8   0.11%     285   715
+2017-12   30750     17   0.06%    5675      1   0.02%      70   568
+2018-01   37648     25   0.07%    6991      1   0.01%     172   699
+2018-02   43528     26   0.06%    6534      4   0.06%     295   653
+2018-03   50412     27   0.05%    7083      3   0.04%     184   708
+
+Equal-month means. AP and Brier use observed labels. Lower and upper include pending bounds.
+Found and Pending sum the six queues, with fractional ties. Higher AP and lower Brier are better.
+Model            Lower     Upper      AP     Brier    Found   Pending
+Timing          10.893%   14.053%  0.10190  0.077038   427.00   123.00
+Timing+days     11.268%   13.413%  0.10130  0.076961   440.00    84.00
+Geo             15.925%   22.003%  0.14108  0.076031   628.00   244.00
+Geo+days        19.459%   24.367%  0.16499  0.075369   768.00   197.00
+
+Monthly lower-bound precision, with days minus without in percentage points.
+Month      Timing  Timing+days   Change       Geo   Geo+days   Change
+2017-10     6.31%       6.31%   +0.000     6.76%      8.33%   +1.577
+2017-11    13.29%      12.73%   -0.559    12.73%     15.24%   +2.517
+2017-12     9.68%      11.44%   +1.761    13.20%     16.37%   +3.169
+2018-01     4.58%       6.29%   +1.717     7.44%      9.73%   +2.289
+2018-02    11.03%      11.49%   +0.459    22.51%     25.27%   +2.757
+2018-03    20.48%      19.35%   -1.130    32.91%     41.81%   +8.898
+
+Paired sensitivity to unresolved outcomes. These are not confidence intervals.
+Timing adding days: change in mean lower bound +0.375 pp, higher in 3/6 months. Paired possible gap [-0.929, +0.663] pp.
+Geo adding days: change in mean lower bound +3.534 pp, higher in 6/6 months. Paired possible gap [+1.368, +4.530] pp.
+
+Short-window cases were sparse in development. Weak evidence cannot resolve later drift.
+Retrospective eventually delivered orders only. No operational benefit or causal effect estimated.
+PASS | Both reference queues reproduced. No April or later approvals used. No model saved.

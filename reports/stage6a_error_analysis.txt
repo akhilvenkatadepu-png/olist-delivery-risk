@@ -1,0 +1,153 @@
+OLIST | Stage 6A | Post-test failure analysis | No training or model selection
+Frozen Geo SHA256 34ebd064933c6fd4b4142ebae9c43098f40f7326643446133718afc2202642ee
+Do not deploy for prioritization. Any future revision requires fresh evaluation data.
+Refit is in-sample context only. July and August are the already reported holdout.
+Aggregate diagnostics are exploratory. Small groups and incomplete follow-up can distort comparisons.
+Late = actual calendar day after promised day. Pending outcomes remain unknown.
+Total includes pending. Rates, mean scores and medians use observed labels.
+Gap = score minus actual, in percentage points. Due and Trip are median days from approval
+to promise and actual arrival. Queue = review count. Miss = late orders outside review.
+Ties are fractional. Timing and geography are the only score inputs.
+
+=== Refit ===
+Group                Total  Known  Late  Actual   Score Gap(pp)    Due   Trip
+All                  77754  77754  5837   7.51%   7.51%   +0.00   24.0   11.0
+same_state           27037  27037  1157   4.28%   4.37%   +0.10   18.0    7.0
+all_interstate       50534  50534  4679   9.26%   9.20%   -0.06   26.0   13.0
+mixed                  183    183     1   0.55%   3.03%   +2.49   24.0    6.0
+Multiple sellers       956    956    13   1.36%   4.30%   +2.94   25.0    8.0
+Destination SP       31838  31838  1409   4.43%   4.55%   +0.13   20.0    7.0
+Destination RJ       10212  10212  1421  13.92%  13.51%   -0.40   25.0   13.0
+Destination MG        9283   9283   498   5.36%   5.89%   +0.53   24.0   11.0
+Destination RS        4433   4433   307   6.93%   7.52%   +0.60   28.0   13.0
+Destination PR        3971   3971   183   4.61%   5.84%   +1.23   25.0   11.0
+Destination SC        2945   2945   281   9.54%   9.53%   -0.01   25.0   13.0
+Destination BA        2647   2647   364  13.75%  12.67%   -1.08   29.0   17.0
+Destination ES        1643   1643   198  12.05%  11.21%   -0.84   25.0   14.0
+Destination DF        1623   1623   105   6.47%   7.86%   +1.39   25.0   12.0
+Destination GO        1621   1621   119   7.34%   8.48%   +1.14   27.0   14.0
+Other destinations    7538   7538   952  12.63%  11.01%   -1.62   32.0   18.0
+Promise 0-7d           137    137    20  14.60%   5.06%   -9.54    7.0    3.0
+Promise 8-14d         7245   7245   378   5.22%   4.57%   -0.65   13.0    4.0
+Promise 15-21d       20515  20515  1798   8.76%   6.17%   -2.60   19.0    8.0
+Promise 22+d         49857  49857  3641   7.30%   8.49%   +1.19   27.0   13.0
+
+=== 2018-07 ===
+Group                Total  Known  Late  Actual   Score Gap(pp)    Due   Trip   Queue    Miss
+All                   6021   6003   175   2.92%   7.47%   +4.56   20.0    7.0   602.0   156.0
+same_state            2237   2236    82   3.67%   4.51%   +0.85   13.0    5.0     0.0    82.0
+all_interstate        3766   3749    93   2.48%   9.26%   +6.78   22.0    8.0   602.0    74.0
+mixed                   18     18     0   0.00%   2.74%   +2.74   21.0    4.5     0.0     0.0
+Multiple sellers        98     98     0   0.00%   4.12%   +4.12   21.0    6.0     0.0     0.0
+Destination SP        2622   2619    85   3.25%   4.71%   +1.46   14.0    5.0     0.0    85.0
+Destination RJ         686    685    16   2.34%  13.44%  +11.11   28.0    7.0   378.0     7.0
+Destination MG         642    637     3   0.47%   5.86%   +5.38   20.0    6.0     0.0     3.0
+Destination RS         303    302     4   1.32%   7.51%   +6.18   24.0    8.0     0.0     4.0
+Destination PR         309    309     5   1.62%   5.83%   +4.21   19.0    7.0     0.0     5.0
+Destination SC         194    194     4   2.06%   9.64%   +7.57   21.0    8.0     4.0     4.0
+Destination BA         243    242    14   5.79%  12.77%   +6.99   23.0   12.0    88.0    10.0
+Destination ES         119    119     8   6.72%  11.62%   +4.89   20.0   10.0    23.0     7.0
+Destination DF         161    161     7   4.35%   7.98%   +3.63   19.0    7.0     0.0     7.0
+Destination GO         109    108     4   3.70%   8.57%   +4.87   22.0   10.0     0.0     4.0
+Other destinations     633    627    25   3.99%  11.13%   +7.14   25.0   12.0   109.0    20.0
+Promise 0-7d           202    202    20   9.90%   4.71%   -5.19    6.0    2.0     0.0    20.0
+Promise 8-14d         1409   1407    43   3.06%   5.00%   +1.95   12.0    4.0    24.0    41.0
+Promise 15-21d        2079   2075    69   3.33%   7.38%   +4.06   18.0    7.0   177.0    58.0
+Promise 22+d          2331   2319    43   1.85%   9.30%   +7.44   26.0    9.0   401.0    37.0
+Approval days 1-7     1208   1206    12   1.00%   7.88%   +6.88   22.0    6.0   154.0     8.0
+Approval days 8-14     927    926    45   4.86%   7.57%   +2.71   21.0   10.0    95.0    42.0
+Approval days 15-21   1576   1573    47   2.99%   7.34%   +4.35   19.0    7.0   133.0    42.0
+Approval days 22-31   2310   2298    71   3.09%   7.32%   +4.23   17.0    6.0   220.0    64.0
+
+Review simulation | expected counts include fractional ties
+Group               Total    Known   Late  On time Pending  Actual   Score
+Reviewed            602.0    599.0   19.0    580.0     3.0   3.17%  15.85%
+Outside review     5419.0   5404.0  156.0   5248.0    15.0   2.89%   6.55%
+
+Mean additive log-odds contributions. Larger values raise the score.
+Reviewed on-time = false alarms. Unreviewed late = misses.
+Feature                       False alarms   Misses   Difference
+customer_state                    +0.3468    -0.2058    +0.5526
+seller_geography_bucket           +0.3026    +0.0084    +0.2942
+single_seller_state               +0.4065    +0.3237    +0.0828
+log1p_delay_hours                 +0.0788    +0.0130    +0.0658
+hour_sin                          +0.0120    +0.0010    +0.0110
+weekday_sin                       +0.0028    -0.0073    +0.0101
+weekday_cos                       -0.0002    +0.0003    -0.0006
+hour_cos                          +0.0002    -0.0000    +0.0002
+
+Score bands from highest to lowest, with ties shared across adjacent bands.
+Band    Total    Known    Late     Actual   Mean score
+   1    602.0    599.0    19.0     3.17%     15.85%
+   2    602.0    596.0    27.0     4.53%     12.20%
+   3    602.0    602.0    15.0     2.49%      9.74%
+   4    602.0    601.0    16.0     2.66%      8.00%
+   5    602.0    601.0    15.0     2.50%      6.55%
+   6    603.0    602.0    11.0     1.83%      5.55%
+   7    602.0    599.0    22.0     3.67%      4.92%
+   8    602.0    601.0    18.0     3.00%      4.44%
+   9    602.0    601.0    19.0     3.16%      4.16%
+  10    602.0    601.0    13.0     2.16%      3.39%
+
+=== 2018-08 ===
+Group                Total  Known  Late  Actual   Score Gap(pp)    Due   Trip   Queue    Miss
+All                   6495   6495   406   6.25%   6.79%   +0.54   14.0    6.0   650.0   385.0
+same_state            2889   2889   298  10.31%   4.40%   -5.92    8.0    5.0     0.0   298.0
+all_interstate        3578   3578   108   3.02%   8.75%   +5.73   18.0    8.0   650.0    87.0
+mixed                   28     28     0   0.00%   2.90%   +2.90   17.5    5.0     0.0     0.0
+Multiple sellers       114    114     0   0.00%   4.15%   +4.15   20.0    6.0     0.0     0.0
+Destination SP        3241   3241   295   9.10%   4.53%   -4.58   10.0    5.0     0.0   295.0
+Destination RJ         740    740    42   5.68%  12.97%   +7.30   17.0    7.0   439.0    24.0
+Destination MG         707    707    12   1.70%   5.73%   +4.03   16.0    6.0     0.0    12.0
+Destination RS         302    302     9   2.98%   7.28%   +4.30   19.0    9.0     0.0     9.0
+Destination PR         333    333    11   3.30%   5.64%   +2.34   15.0    7.0     0.0    11.0
+Destination SC         202    202     6   2.97%   8.74%   +5.77   18.0    8.0     5.0     6.0
+Destination BA         162    162     1   0.62%  12.46%  +11.84   26.0   10.0    92.0     1.0
+Destination ES         106    106     1   0.94%  11.07%  +10.13   21.0    9.0    21.0     1.0
+Destination DF         147    147     5   3.40%   7.56%   +4.15   15.0    7.0     0.0     5.0
+Destination GO         120    120     3   2.50%   8.10%   +5.60   19.0    9.0     0.0     3.0
+Other destinations     435    435    21   4.83%  10.70%   +5.87   26.0   12.0    93.0    18.0
+Promise 0-7d          1278   1278   219  17.14%   4.60%  -12.54    5.0    3.0     3.0   218.0
+Promise 8-14d         2244   2244   140   6.24%   5.84%   -0.40   11.0    6.0   124.0   127.0
+Promise 15-21d        1627   1627    39   2.40%   7.73%   +5.34   18.0    7.0   221.0    33.0
+Promise 22+d          1346   1346     8   0.59%   9.31%   +8.72   27.0    9.0   302.0     7.0
+Approval days 1-7     2154   2154   235  10.91%   6.90%   -4.01   14.0    7.0   237.0   224.0
+Approval days 8-14    1817   1817   106   5.83%   6.98%   +1.14   14.0    7.0   192.0    99.0
+Approval days 15-21   1775   1775    58   3.27%   6.92%   +3.65   14.0    6.0   171.0    55.0
+Approval days 22-31    749    749     7   0.93%   5.70%   +4.77   12.0    5.0    50.0     7.0
+
+Review simulation | expected counts include fractional ties
+Group               Total    Known   Late  On time Pending  Actual   Score
+Reviewed            650.0    650.0   21.0    629.0     0.0   3.23%  15.02%
+Outside review     5845.0   5845.0  385.0   5460.0     0.0   6.59%   5.87%
+
+Mean additive log-odds contributions. Larger values raise the score.
+Reviewed on-time = false alarms. Unreviewed late = misses.
+Feature                       False alarms   Misses   Difference
+customer_state                    +0.3587    -0.3203    +0.6790
+seller_geography_bucket           +0.3026    -0.1307    +0.4333
+single_seller_state               +0.4081    +0.3313    +0.0768
+weekday_sin                       +0.0007    -0.0087    +0.0093
+log1p_delay_hours                 +0.0143    +0.0065    +0.0078
+hour_cos                          +0.0002    -0.0002    +0.0004
+hour_sin                          +0.0000    +0.0002    -0.0002
+weekday_cos                       -0.0000    +0.0000    -0.0000
+
+Score bands from highest to lowest, with ties shared across adjacent bands.
+Band    Total    Known    Late     Actual   Mean score
+   1    650.0    650.0    21.0     3.23%     15.02%
+   2    649.0    649.0    28.0     4.31%     10.87%
+   3    649.0    649.0    22.0     3.39%      8.42%
+   4    650.0    650.0    21.0     3.23%      6.88%
+   5    650.0    650.0    43.0     6.62%      5.68%
+   6    649.0    649.0    56.0     8.63%      4.92%
+   7    649.0    649.0    52.0     8.01%      4.48%
+   8    650.0    650.0    53.0     8.15%      4.24%
+   9    650.0    650.0    70.0    10.77%      4.06%
+  10    649.0    649.0    40.0     6.16%      3.31%
+
+Groups overlap. Destination list was chosen by training volume.
+Contributions explain model scores, not what caused a late delivery.
+Promise and realized dates are diagnostic only. No reversal, change of review fraction or retuning.
+Historical state snapshots and the extraction date remain unverified.
+PASS | Stage 5G reproduced. No model or holdout report changed.

@@ -1,0 +1,41 @@
+OLIST | 5C | Fixed logistic and gradient-boosted tree comparison
+Python 3.12.10, numpy 2.6.0, sklearn 1.8.0
+63,998 training orders through March. April follow-up. 4,891 late.
+6,918 May orders delivered before July. 437 late. 22 unresolved excluded.
+Geo = timing + geography. GeoCart adds cart. All adds catalog. Clock = timing only.
+LR uses the existing 5B pipeline. Tree handles missing values and unordered categories directly.
+Tree: 100 rounds, 15 leaves, min leaf 80, learning rate 0.06, L2=2. No tuning.
+Illustrative review of 692 highest scores. Ties contribute expected fractions.
+AP, AUC, precision, recall and lift: higher is better. Brier and log loss: lower is better.
+Gap is mean predicted risk minus observed late rate in percentage points. Ideal gap is zero.
+
+Method             AP       AUC     Brier   Log loss    Found   Precision   Recall    Lift   Gap(pp)
+LR Clock      0.076492  0.542663  0.059254  0.236118    59.00      8.53%   13.50%   1.35x   +1.389
+Tree Clock    0.068937  0.524379  0.059750  0.238862    51.00      7.37%   11.67%   1.17x   +2.024
+LR Geo        0.104773  0.641372  0.058833  0.230478    78.00     11.27%   17.85%   1.78x   +1.169
+Tree Geo      0.092464  0.633473  0.059596  0.233142    63.00      9.10%   14.42%   1.44x   +1.608
+LR GeoCart    0.104457  0.643727  0.058885  0.230116    81.00     11.71%   18.54%   1.85x   +1.124
+Tree GeoCart  0.094362  0.636543  0.060782  0.236072    64.00      9.25%   14.65%   1.46x   +2.213
+LR All        0.101360  0.640032  0.059248  0.231997    88.00     12.72%   20.14%   2.01x   +1.264
+Tree All      0.100628  0.626009  0.060631  0.236827    70.00     10.12%   16.02%   1.60x   +2.176
+
+Paired day resampling | 31 active days | 1000 draws | seed 42
+First minus second, in percentage points. Brackets give 2.5th to 97.5th percentiles.
+Contrast                          AP change [range]         Precision@10% change [range]
+LR All - LR Geo               -0.34 [ -1.36,  +0.25]     +1.45 [ +0.32,  +2.94]   
+LR All - LR GeoCart           -0.31 [ -1.02,  +0.11]     +1.01 [ +0.17,  +1.97]   
+LR All - LR Clock             +2.49 [ +0.49,  +4.71]     +4.19 [ +0.28,  +8.10]   
+Tree Clock - LR Clock         -0.76 [ -1.80,  -0.00]     -1.16 [ -4.36,  +1.04]   
+Tree Geo - LR Geo             -1.23 [ -2.89,  -0.14]     -2.17 [ -3.55,  -0.28]   
+Tree GeoCart - LR GeoCart     -1.01 [ -3.07,  +0.53]     -2.46 [ -4.98,  -0.17]   
+Tree All - LR All             -0.07 [ -1.79,  +1.51]     -2.60 [ -4.79,  -0.43]   
+Tree Geo - LR All             -0.89 [ -1.95,  +0.01]     -3.61 [ -5.88,  -1.46]   
+Tree GeoCart - LR All         -0.70 [ -2.17,  +0.56]     -3.47 [ -5.89,  -1.43]   
+
+Interpretation: a range crossing zero means the advantage changes sign across resamples.
+These are exploratory stability checks on fixed predictions. One reused month, no refitting.
+Resampling whole days assumes exchangeable days. It misses longer trends and cross-day seller effects.
+No correction for multiple comparisons. This review capacity is a scenario, not a live daily policy.
+Eligibility depends on eventual delivery. Approval-time availability of extra inputs remains unverified.
+No June-August approvals evaluated. No model, threshold, or data file replaced.
+PASS | Original logistic results reproduced and metrics cross-checked. No model promoted.

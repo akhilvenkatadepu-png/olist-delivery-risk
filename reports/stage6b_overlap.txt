@@ -1,0 +1,135 @@
+OLIST | Stage 6B | Post-test route and promise diagnosis
+Original model rejected for operational prioritization. No tuning or alternative policy tested.
+Orders eventually delivered only. Historical training rates are in-sample references.
+Positive gap means same-state orders had higher late rates. pp = percentage points.
+Mix uses differences in promise-band shares times average band rates across the two routes.
+Within uses differences in band rates times average band shares. Mixed routes excluded here.
+This is descriptive arithmetic. Groups still differ within broad bands. No causal attribution.
+The recorded promise is a diagnostic variable only. Its original version at approval is unknown.
+
+Refit | same-state minus interstate late rate, observed labels only
+All bands: same 4.28%, interstate 9.26%, difference -4.980 pp
+Shared bands: 0-7d, 8-14d, 15-21d, 22+d
+Coverage: same 27037/27037, interstate 50534/50534
+Shared-band gap -4.980 pp = promise mix +3.636 pp + within-band rates -8.616 pp
+Caution: at least one shared cell has fewer than 30 observed orders.
+
+2018-07 | same-state minus interstate late rate, observed labels only
+All bands: same 3.67%, interstate 2.48%, difference +1.187 pp
+Shared bands: 0-7d, 8-14d, 15-21d, 22+d
+Coverage: same 2236/2236, interstate 3749/3749
+Shared-band gap +1.187 pp = promise mix +0.222 pp + within-band rates +0.965 pp
+Caution: at least one shared cell has fewer than 30 observed orders.
+
+2018-08 | same-state minus interstate late rate, observed labels only
+All bands: same 10.31%, interstate 3.02%, difference +7.297 pp
+Shared bands: 0-7d, 8-14d, 15-21d, 22+d
+Coverage: same 2889/2889, interstate 3578/3578
+Shared-band gap +7.297 pp = promise mix +6.389 pp + within-band rates +0.908 pp
+
+Table guide: Total includes pending. Rate, score and medians use known outcomes.
+Due and Trip are median days from approval to promise and to actual delivery.
+Queue = expected review count. Miss = known late outside review. Fractional ties allowed.
+Each separate table has a different breakdown. Never sum across tables.
+
+=== Refit ===
+Route and promise, mutually exclusive cells
+Group                        Total  Known  Late    Rate   Score   Due  Trip
+same_state 0-7d                133    133    17  12.78%   4.93%   7.0   3.0
+same_state 8-14d              7114   7114   352   4.95%   4.48%  12.0   4.0
+same_state 15-21d            12852  12852   619   4.82%   4.35%  18.0   7.0
+same_state 22+d               6938   6938   169   2.44%   4.30%  25.0   9.0
+all_interstate 0-7d              4      4     3  75.00%   9.24%   4.0  11.0
+all_interstate 8-14d           130    130    26  20.00%   9.47%  14.0   7.0
+all_interstate 15-21d         7628   7628  1178  15.44%   9.25%  20.0  11.0
+all_interstate 22+d          42772  42772  3472   8.12%   9.19%  28.0  13.0
+mixed 0-7d                       0      0     0      --      --    --    --
+mixed 8-14d                      1      1     0   0.00%   3.21%  14.0   1.0
+mixed 15-21d                    35     35     1   2.86%   3.09%  20.0   4.0
+mixed 22+d                     147    147     0   0.00%   3.02%  25.0   7.0
+
+=== 2018-07 ===
+Route and promise, mutually exclusive cells
+Group                        Total  Known  Late    Rate   Score   Due  Trip   Queue    Miss
+same_state 0-7d                200    200    20  10.00%   4.69%   6.0   2.0     0.0    20.0
+same_state 8-14d              1210   1209    35   2.89%   4.50%  12.0   4.0     0.0    35.0
+same_state 15-21d              651    651    18   2.76%   4.40%  17.0   6.0     0.0    18.0
+same_state 22+d                176    176     9   5.11%   4.82%  24.0   7.0     0.0     9.0
+all_interstate 0-7d              2      2     0   0.00%   6.85%   5.0   1.5     0.0     0.0
+all_interstate 8-14d           198    197     8   4.06%   8.09%  14.0   6.0    24.0     6.0
+all_interstate 15-21d         1416   1412    51   3.61%   8.80%  19.0   7.0   177.0    40.0
+all_interstate 22+d           2150   2138    34   1.59%   9.68%  27.0   9.0   401.0    28.0
+mixed 0-7d                       0      0     0      --      --    --    --     0.0     0.0
+mixed 8-14d                      1      1     0   0.00%   2.51%  10.0   3.0     0.0     0.0
+mixed 15-21d                    12     12     0   0.00%   2.76%  19.5   4.0     0.0     0.0
+mixed 22+d                       5      5     0   0.00%   2.74%  25.0   6.0     0.0     0.0
+
+Distinct combinations. SP means state of destination. Other routes include mixed.
+Group                        Total  Known  Late    Rate   Score   Due  Trip   Queue    Miss
+Same / SP / 0-7d               185    185    17   9.19%   4.64%   6.0   2.0     0.0    17.0
+Same / SP / 8+d               1772   1771    54   3.05%   4.53%  14.0   5.0     0.0    54.0
+Same / non-SP / 0-7d            15     15     3  20.00%   5.28%   6.0   3.0     0.0     3.0
+Same / non-SP / 8+d            265    265     8   3.02%   4.23%  17.0   5.0     0.0     8.0
+Other / SP / 0-7d                0      0     0      --      --    --    --     0.0     0.0
+Other / SP / 8+d               665    663    14   2.11%   5.19%  21.0   7.0     0.0    14.0
+Other / non-SP / 0-7d            2      2     0   0.00%   6.85%   5.0   1.5     0.0     0.0
+Other / non-SP / 8+d          3117   3102    79   2.55%  10.10%  23.0   9.0   602.0    60.0
+All known misses: 156.0
+Same state AND SP AND 0-7 days: 17.0 misses
+At least one of those attributes: 96.0 misses
+Outside all three: 60.0 misses
+
+Short promises by approval day within month
+Group                        Total  Known  Late    Rate   Score   Due  Trip   Queue    Miss
+Days 1-7, 0-7d                   0      0     0      --      --    --    --     0.0     0.0
+Days 1-7, 8+d                 1208   1206    12   1.00%   7.88%  22.0   6.0   154.0     8.0
+Days 8-14, 0-7d                 14     14     1   7.14%   5.06%   7.0   1.0     0.0     1.0
+Days 8-14, 8+d                 913    912    44   4.82%   7.61%  21.0  10.0    95.0    41.0
+Days 15-21, 0-7d                16     16     2  12.50%   4.89%   7.0   3.0     0.0     2.0
+Days 15-21, 8+d               1560   1557    45   2.89%   7.36%  19.0   7.0   133.0    40.0
+Days 22-31, 0-7d               172    172    17   9.88%   4.67%   6.0   2.0     0.0    17.0
+Days 22-31, 8+d               2138   2126    54   2.54%   7.53%  18.0   7.0   220.0    47.0
+
+=== 2018-08 ===
+Route and promise, mutually exclusive cells
+Group                        Total  Known  Late    Rate   Score   Due  Trip   Queue    Miss
+same_state 0-7d               1246   1246   215  17.26%   4.54%   5.0   3.0     0.0   215.0
+same_state 8-14d              1215   1215    75   6.17%   4.30%  10.0   5.0     0.0    75.0
+same_state 15-21d              307    307     8   2.61%   4.26%  17.0   6.0     0.0     8.0
+same_state 22+d                121    121     0   0.00%   4.26%  28.0   6.0     0.0     0.0
+all_interstate 0-7d             32     32     4  12.50%   6.97%   7.0   4.5     3.0     3.0
+all_interstate 8-14d          1020   1020    65   6.37%   7.69%  12.0   7.0   124.0    52.0
+all_interstate 15-21d         1311   1311    31   2.36%   8.58%  18.0   8.0   221.0    25.0
+all_interstate 22+d           1215   1215     8   0.66%   9.87%  27.0   9.0   302.0     7.0
+mixed 0-7d                       0      0     0      --      --    --    --     0.0     0.0
+mixed 8-14d                      9      9     0   0.00%   3.07%  13.0   5.0     0.0     0.0
+mixed 15-21d                     9      9     0   0.00%   2.77%  16.0   5.0     0.0     0.0
+mixed 22+d                      10     10     0   0.00%   2.87%  28.0   3.0     0.0     0.0
+
+Distinct combinations. SP means state of destination. Other routes include mixed.
+Group                        Total  Known  Late    Rate   Score   Due  Trip   Queue    Miss
+Same / SP / 0-7d              1130   1130   194  17.17%   4.43%   5.0   3.0     0.0   194.0
+Same / SP / 8+d               1407   1407    73   5.19%   4.34%  11.0   6.0     0.0    73.0
+Same / non-SP / 0-7d           116    116    21  18.10%   5.59%   6.0   4.0     0.0    21.0
+Same / non-SP / 8+d            236    236    10   4.24%   3.97%  13.0   6.0     0.0    10.0
+Other / SP / 0-7d               19     19     2  10.53%   5.19%   7.0   5.0     0.0     2.0
+Other / SP / 8+d               685    685    26   3.80%   5.04%  15.0   7.0     0.0    26.0
+Other / non-SP / 0-7d           13     13     2  15.38%   9.58%   7.0   4.0     3.0     1.0
+Other / non-SP / 8+d          2889   2889    78   2.70%   9.59%  19.0   8.0   647.0    58.0
+All known misses: 385.0
+Same state AND SP AND 0-7 days: 194.0 misses
+At least one of those attributes: 327.0 misses
+Outside all three: 58.0 misses
+
+Short promises by approval day within month
+Group                        Total  Known  Late    Rate   Score   Due  Trip   Queue    Miss
+Days 1-7, 0-7d                 412    412   128  31.07%   4.59%   5.0   4.0     2.0   127.0
+Days 1-7, 8+d                 1742   1742   107   6.14%   7.44%  16.0   8.0   235.0    97.0
+Days 8-14, 0-7d                298    298    43  14.43%   4.53%   6.0   3.0     0.0    43.0
+Days 8-14, 8+d                1519   1519    63   4.15%   7.45%  16.0   8.0   192.0    56.0
+Days 15-21, 0-7d               323    323    41  12.69%   4.75%   5.0   3.0     1.0    41.0
+Days 15-21, 8+d               1452   1452    17   1.17%   7.41%  16.0   7.0   170.0    14.0
+Days 22-31, 0-7d               245    245     7   2.86%   4.49%   5.0   2.0     0.0     7.0
+Days 22-31, 8+d                504    504     0   0.00%   6.29%  14.0   5.0    50.0     0.0
+
+PASS | Queue inputs reconciled. Groups partitioned. No new test or model changes.

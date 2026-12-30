@@ -1,0 +1,7 @@
+**
+!docker/stage11/dashboard.lock
+!docker/stage11/configure_client.py
+!dashboard/stage10/review.py
+!dashboard/stage10/evidence_client.py
+!dashboard/stage10/.streamlit/config.toml
+!tests/check_stage10.py

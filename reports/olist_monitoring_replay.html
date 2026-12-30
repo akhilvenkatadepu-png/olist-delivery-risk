@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Olist | Delivery risk monitoring replay</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#13353d;font:16px/1.5 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px 4% 40px}
+header,.flex,.top,.legend,.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,.eyebrow{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:750}
+header{border-bottom:1px solid #acbab8;padding-bottom:18px}
+header b{display:inline-block;color:white;background:#00685e;border-radius:5px;padding:5px 10px;margin-right:12px}
+header span{color:#92391f}
+h1{font:normal clamp(37px,5.1vw,60px)/1.08 Georgia,serif;letter-spacing:-1.4px;max-width:900px;margin:29px 0 15px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.4px;margin:6px 0 10px}p{margin:0 0 12px}p:last-child{margin-bottom:0}
+#lead{max-width:860px;color:#36555a;font-size:17px}
+.nav{margin:26px 0 12px} .nav>div{display:flex;gap:6px}
+button,summary{font:inherit;cursor:pointer;font-weight:650}button{padding:10px 18px;color:#13353d;border-radius:6px;border:1px solid #adbfbc;background:white}
+button[aria-pressed=true],button.solid{color:white;background:#00665b;border-color:#00665b}
+button:hover{box-shadow:0 0 0 2px #81b8ac}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cd6a30;outline-offset:3px}
+.grid,.kpi{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.kpi{background:#133640;color:white;grid-template-columns:repeat(4,1fr);padding:22px 25px;border-radius:12px;margin-bottom:14px}
+.kpi>div{padding-left:18px;border-left:1px solid #426168}
+.kpi>div:first-child{padding-left:0;border:0}
+.kpi b{display:block;font-size:clamp(26px,3vw,35px);line-height:1.4;letter-spacing:-.6px}.kpi span,.kpi small{color:#deeeeb;font-size:13px}
+article,section,details{background:white;border-radius:12px;border:1px solid #dde4df;padding:21px;min-width:0}
+section,details{margin-top:14px}
+.eyebrow{color:#00665b}.note,.legend,footer{font-size:14px;color:#466168}
+.status{font-size:12px;font-weight:750;letter-spacing:.35px;background:#e5f2ef;color:#005d54;border-radius:5px;padding:4px 8px}
+.warn{background:#fce9de;color:#943717}
+.row{display:grid;grid-template-columns:77px 1fr 68px;gap:10px;align-items:center;font-size:14px;margin:13px 0}
+.row b{text-align:right}.track{background:#eef1ed;border-radius:3px;height:13px;position:relative}
+.fill{height:100%;background:#a8bcb8;border-radius:3px}.accent{background:#08786b}.hot{background:#c45429}
+.marker{position:absolute;top:-4px;height:21px;border-left:2px dashed #774536}
+hr{border:0;border-top:1px solid #dde4df;margin:16px 0}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+label{display:block;font-size:14px;font-weight:650}input{accent-color:#00665b;width:100%;margin:12px 0 0}
+output{float:right;color:#00665b}
+summary{font-size:16px}details[open] summary{margin-bottom:14px}
+#hist{height:140px;display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:20px 0 8px;background:repeating-linear-gradient(to top,#e9eeed 0px,#e9eeed 1px,white 1px,white 28px)}
+.bin{display:flex;align-items:end;justify-content:center;gap:2px;position:relative}
+.bin i{width:32%}.bin b{position:absolute;top:100%;font-size:11px;font-weight:500;padding-top:3px}
+.legend{justify-content:flex-start;margin:28px 0 8px}.legend i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:9px 3px;border-bottom:1px solid #e2e8e6}td:first-child,th:first-child{text-align:left}
+.outcomes{border-top:4px solid #0a7166}.outcomes h2{margin-bottom:4px}
+#results{margin-top:15px}#results strong{color:#92391f}
+footer{margin-top:22px}footer p{margin-bottom:6px}
+@media(max-width:800px){.grid,.sliders{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr;padding:18px}.kpi>div:nth-child(3){padding:0;border:0}
+article,section,details{padding:16px}.kpi small,.kpi span{font-size:12px}.kpi>div{padding-left:12px}header{font-size:11px}#lead{font-size:16px}.row{font-size:13px;gap:6px;grid-template-columns:68px 1fr 60px}table{font-size:13px}button{font-size:14px}.bin b{font-size:10px}}
+@media print{body{background:white}main{padding:0}button,input{display:none}article,section,details{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><div><b>Olist</b> Delivery risk &nbsp; / &nbsp; Monitoring</div><span>Frozen V1 &nbsp; · &nbsp; Offline replay</span></header>
+<h1>Which warning signs appeared before deliveries arrived?</h1>
+<p id="lead">Explore the orders approved in each month. Compare the delivery promises and model scores with April–June 2018, then reveal the later outcomes for the original evaluation group.</p>
+<div class="nav"><strong>Approval month</strong><div><button id="july" aria-pressed="false">July 2018</button><button id="aug" aria-pressed="true">August 2018</button></div></div>
+<div class="kpi" id="kpi" aria-live="polite"></div>
+<div class="grid">
+<article><div class="top"><div class="eyebrow">01 &nbsp; Delivery promises</div><span class="status" id="promiseFlag"></span></div>
+<h2>How many had a week or less?</h2><p class="note">Share of valid promises with 0–7 days remaining at approval. The model did not use this field.</p>
+<div id="bars"></div><hr><p id="change"></p><p class="note" id="limit"></p></article>
+<article><div class="top"><div class="eyebrow">02 &nbsp; Score distribution</div><span class="status" id="scoreFlag"></span></div>
+<h2>Did model scores shift?</h2><p class="note">Each bar gives the share of scored orders in a score band. The labels mark each band’s lower edge in percent.</p>
+<div id="hist" role="img"></div><div class="legend"><span><i style="background:#a8bcb8"></i>Apr–Jun</span><span><i style="background:#08786b"></i><span id="month"></span></span></div>
+<p id="score"></p></article>
+</div>
+<section><div class="eyebrow">03 &nbsp; Review coverage</div><h2 id="coverage"></h2>
+<p id="route"></p>
+<table><thead><tr><th>Route</th><th>Scored</th><th>Share</th><th>Review slots</th></tr></thead><tbody id="routes"></tbody></table>
+<p class="note" style="margin-top:12px">The simulation ranks the highest-scoring 10% of scorable approvals. In the pooled reference group, same-state orders also received zero slots. This gap persisted across periods.</p></section>
+<details><summary>Check data quality and score counts</summary><p id="issues"></p>
+<p class="note">An order can have several issues. A missing or past promise does not prevent scoring. Across the full export, 160 records had no approval timestamp and could not be assigned to a month.</p>
+<table><thead><tr><th>Score band</th><th>Apr–Jun</th><th id="which"></th></tr></thead><tbody id="bins"></tbody></table>
+<p class="note" style="margin-top:10px">Total variation is half the sum of the absolute differences in each band’s share. Zero means identical shares and one means no overlap.</p></details>
+<details><summary>Try different alert thresholds</summary><p class="note">These illustrative thresholds were chosen after the original failure. Changing them only affects the warning labels above. Scores and historical review decisions stay fixed.</p>
+<div class="sliders"><label>Promise change <output id="pOut"></output><input id="plim" type="range" min="1" max="25" value="5" step="0.5"></label><label>Score shift <output id="sOut"></output><input id="slim" type="range" min="0.01" max="0.20" step="0.01" value="0.10"></label></div>
+<button id="reset">Reset thresholds</button></details>
+<section class="outcomes"><div class="flex"><div><div class="eyebrow">04 &nbsp; After delivery</div><h2 id="when"></h2></div><button class="solid" id="reveal" aria-controls="results" aria-expanded="false">Reveal outcomes</button></div>
+<p class="note" id="filter" style="margin-top:11px"></p>
+<div hidden id="results" aria-live="polite"></div></section>
+<footer><p><b>Scope.</b> Olist Brazilian e-commerce data, 2018. This retrospective analysis assumes that the recorded seller, destination and delivery promise were available at approval. The export cannot verify their original values.</p>
+<p><b>Decision.</b> V1 remains rejected for operational use. April–June overlaps model training. These checks cannot establish causes or measure the effect of intervening.</p>
+<p>Source files &nbsp;·&nbsp; stage8b_monitoring.json &nbsp;·&nbsp; stage5g_holdout.txt</p></footer>
+</main><script>
+const data={"scope":"offline post-test diagnostics","model_sha256":"34ebd064933c6fd4b4142ebae9c43098f40f7326643446133718afc2202642ee","decision":"V1 rejected","illustrative_limits":{"short_promise_change_pp":5.0,"score_total_variation":0.1,"min_route_share_for_zero_review_alert":0.1},"score_bin_edges":[0.0,0.025,0.05,0.075,0.1,0.125,0.15,0.175,0.2,1.0],"no_approval_timestamp":160,"inputs":[{"period":"2018-04 to 2018-06","approvals":20008,"scored":19976,"unscored":32,"issues":{"bad_purchase_time":0,"missing_destination":0,"no_items":32,"missing_seller_state":0,"missing_or_past_promise":0},"unseen_categories":{"customer_state":0,"seller_geography_bucket":0,"single_seller_state":0},"short_count":111,"promise_count":20008,"short_share":0.005547780887644942,"score_mean":0.07326121184130599,"score_p90":0.13869711096494114,"score_histogram":[325,7761,4648,2723,1733,1605,901,260,20],"review_slots":1998,"routes":{"same_state":{"orders":7868,"review_slots":0.0},"all_interstate":{"orders":12048,"review_slots":1998.0},"mixed":{"orders":60,"review_slots":0.0}}},{"period":"2018-07","approvals":6176,"scored":6164,"unscored":12,"issues":{"bad_purchase_time":0,"missing_destination":0,"no_items":12,"missing_seller_state":0,"missing_or_past_promise":0},"unseen_categories":{"customer_state":0,"seller_geography_bucket":0,"single_seller_state":0},"short_count":216,"promise_count":6176,"short_share":0.034974093264248704,"score_mean":0.07472908645422327,"score_p90":0.1379934901837908,"score_histogram":[92,2156,1563,901,588,499,247,109,9],"review_slots":616,"routes":{"same_state":{"orders":2317,"review_slots":0.0},"all_interstate":{"orders":3829,"review_slots":616.0},"mixed":{"orders":18,"review_slots":0.0}},"short_change_pp":2.9426312376603763,"score_total_variation":0.0451202377310917,"review_prompts":["Check incomplete inputs and invalid dates","Inspect zero review coverage for same_state"]},{"period":"2018-08","approvals":6620,"scored":6607,"unscored":13,"issues":{"bad_purchase_time":0,"missing_destination":0,"no_items":13,"missing_seller_state":0,"missing_or_past_promise":6},"unseen_categories":{"customer_state":0,"seller_geography_bucket":0,"single_seller_state":0},"short_count":1321,"promise_count":6614,"short_share":0.19972785001511945,"score_mean":0.0679541212992459,"score_p90":0.1275536830524912,"score_histogram":[107,2967,1493,852,483,439,201,59,6],"review_slots":661,"routes":{"same_state":{"orders":2955,"review_slots":0.0},"all_interstate":{"orders":3624,"review_slots":661.0},"mixed":{"orders":28,"review_slots":0.0}},"short_change_pp":19.41800691274745,"score_total_variation":0.060552949599758855,"review_prompts":["Check incomplete inputs and invalid dates","Check changes to delivery promises and their timestamps","Inspect zero review coverage for same_state"]}],"outcomes":[{"month":"2018-07","cutoff_exclusive":"2018-09-01","eligible":6021,"known":6003,"pending":18,"late":175,"slots":602,"found":19.0,"missed":156.0,"precision_low":0.03156146179401993,"precision_high":0.036544850498338874,"random_low":0.029064939378840724,"random_high":0.03205447600066434,"below_random_even_at_upper_bound":false},{"month":"2018-08","cutoff_exclusive":"2018-10-01","eligible":6495,"known":6495,"pending":0,"late":406,"slots":650,"found":21.0,"missed":385.0,"precision_low":0.03230769230769231,"precision_high":0.03230769230769231,"random_low":0.06250962278675905,"random_high":0.06250962278675905,"below_random_even_at_upper_bound":true}]};
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), pct=x=>(100*x).toFixed(2)+'%';
+const ref=data.inputs[0], months=['Apr–Jun','July','August'];
+let index=2;
+function badge(id,flag){el(id).className='status'+(flag?' warn':'');el(id).textContent=flag?'REVIEW':'BELOW LIMIT'}
+function thresholds(){
+ const cur=data.inputs[index],p=+el('plim').value,s=+el('slim').value;
+ el('pOut').textContent=p.toFixed(1)+' pp';el('sOut').textContent=s.toFixed(2);
+ badge('promiseFlag',Math.abs(cur.short_change_pp)>=p);badge('scoreFlag',cur.score_total_variation>=s);
+ el('limit').textContent='Review when the absolute change reaches '+p.toFixed(1)+' percentage points. The dashed line shows the upper threshold.';
+ el('bars').innerHTML=data.inputs.slice(0,index+1).map((x,i)=>'<div class="row"><span>'+months[i]+'</span><div class="track"><div class="fill '+(i===index?'accent':'')+'" style="width:'+100*x.short_share/.27+'%"></div><span class="marker" style="left:'+100*(ref.short_share+p/100)/.27+'%"></span></div><b>'+pct(x.short_share)+'</b></div>').join('');
+ el('score').innerHTML='Score shift <b>'+cur.score_total_variation.toFixed(4)+'</b> against a review threshold of <b>'+s.toFixed(2)+'</b>.';
+}
+function row(items){return '<tr>'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+function reveal(show){el('results').hidden=!show;el('reveal').textContent=show?'Hide outcomes':'Reveal outcomes';el('reveal').setAttribute('aria-expanded',String(show))}
+function draw(i){
+ index=i; const x=data.inputs[i],y=data.outcomes[i-1],same=x.routes.same_state;
+ el('july').setAttribute('aria-pressed',String(i===1));el('aug').setAttribute('aria-pressed',String(i===2));
+ el('kpi').innerHTML=[['Approvals',fmt(x.approvals),months[i]+' 2018'],['Orders scored',fmt(x.scored),fmt(x.unscored)+' missing items'],['Short promises',pct(x.short_share),fmt(x.short_count)+' of '+fmt(x.promise_count)+' valid'],['Mean score',pct(x.score_mean),'Apr–Jun '+pct(ref.score_mean)]].map(a=>'<div><span>'+a[0]+'</span><b>'+a[1]+'</b><small>'+a[2]+'</small></div>').join('');
+ el('change').innerHTML='The share rose by <b>'+x.short_change_pp.toFixed(2)+' percentage points</b> from the pooled reference of 111 in 20,008 approvals.';
+ el('month').textContent=el('which').textContent=months[i];
+ let bars='',cells='';const edges=['0','2.5','5','7.5','10','12.5','15','17.5','20','100'];
+ x.score_histogram.forEach((v,j)=>{
+ const a=ref.score_histogram[j]/ref.scored,b=v/x.scored, band=edges[j]+'–'+edges[j+1]+'%';
+ bars+='<div class="bin" title="'+band+' · Apr–Jun '+pct(a)+' · '+months[i]+' '+pct(b)+'"><i style="height:'+200*a+'%;background:#a8bcb8"></i><i style="height:'+200*b+'%;background:#08786b"></i><b>'+edges[j]+'</b></div>';
+ cells+=row([band,fmt(ref.score_histogram[j]),fmt(v)])});
+ el('hist').innerHTML=bars;el('hist').setAttribute('aria-label','Distribution of scores by band. Exact counts appear in the data quality table.');el('bins').innerHTML=cells;
+ el('coverage').textContent='Zero of '+fmt(same.orders)+' same-state orders entered review';
+ el('route').textContent='Same-state orders made up '+pct(same.orders/x.scored)+' of scored approvals. Interstate orders took all '+fmt(x.review_slots)+' review slots.';
+ el('routes').innerHTML=Object.entries(x.routes).map(([k,v])=>row([({same_state:'Same state',all_interstate:'Interstate',mixed:'Mixed'})[k],fmt(v.orders),pct(v.orders/x.scored),fmt(v.review_slots)])).join('');
+ el('issues').textContent=months[i]+' had '+x.issues.no_items+' approvals with no items and '+x.issues.missing_or_past_promise+' missing or already expired promises. No new geographical categories appeared.';
+ el('when').textContent='Deliveries recorded before '+(i===1?'September':'October')+' 1, 2018';
+ el('filter').textContent='The original evaluation included '+fmt(y.eligible)+' eligible orders that were eventually delivered. It used '+y.slots+' review slots. The approval simulation above used '+fmt(x.review_slots)+' slots across a broader group.';
+ const range=(a,b)=>a===b?pct(a):pct(a)+'–'+pct(b);
+ el('results').innerHTML='<hr><h2>'+y.found+' of '+y.late+' confirmed delays identified</h2><p>'+y.missed+' known delays fell outside the queue. Recall was '+pct(y.found/y.late)+'. '+y.pending+' outcomes remained unresolved at the cutoff.</p><table><thead><tr><th>Review method</th><th>Precision</th></tr></thead><tbody>'+row(['Frozen V1',range(y.precision_low,y.precision_high)])+row(['Random expectation',range(y.random_low,y.random_high)])+'</tbody></table><p style="margin-top:14px">'+(y.below_random_even_at_upper_bound?'<strong>Below random.</strong> Random review would have found about '+(y.slots*y.random_low).toFixed(1)+' late orders on average.':'<b>The ranges overlap.</b> The conservative below-random rule did not trigger.')+'</p><p class="note">Ranges cover unresolved outcomes only. They omit sampling uncertainty.</p>';
+ reveal(false);thresholds();
+}
+el('reveal').onclick=()=>reveal(el('results').hidden);
+el('july').onclick=()=>draw(1);el('aug').onclick=()=>draw(2);
+el('reset').onclick=()=>{el('plim').value=5;el('slim').value=.10;thresholds()};
+el('plim').oninput=el('slim').oninput=thresholds;draw(2);
+</script></body></html>

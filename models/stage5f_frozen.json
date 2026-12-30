@@ -1,0 +1,197 @@
+{
+  "format": "olist-geo-v1",
+  "models": {
+    "Geo": {
+      "C": 0.01,
+      "category_weights": {
+        "customer_state": {
+          "AC": -0.03928200554474203,
+          "AL": 0.3624021838504505,
+          "AM": -0.06624168057563068,
+          "AP": -0.035516746485430566,
+          "BA": 0.2869402807060146,
+          "CE": 0.3187271044595754,
+          "DF": -0.2251631459323983,
+          "ES": 0.13753030597077345,
+          "GO": -0.18429786451459723,
+          "MA": 0.30886122745769395,
+          "MG": -0.4897987235600407,
+          "MS": 0.0012095914626493163,
+          "MT": -0.13764062193667204,
+          "PA": 0.13675578290372684,
+          "PB": 0.06528814036005225,
+          "PE": 0.049468183113121046,
+          "PI": 0.09795681334008108,
+          "PR": -0.4894511771309845,
+          "RJ": 0.4108056235168354,
+          "RN": 0.043342518340310915,
+          "RO": -0.11591967862755798,
+          "RR": 0.01755863831266898,
+          "RS": -0.26492090424172016,
+          "SC": 0.0034420608072999,
+          "SE": 0.19552778322649236,
+          "SP": -0.4034792264833555,
+          "TO": 0.01587498359947169
+        },
+        "seller_geography_bucket": {
+          "all_interstate": 0.3026143096939204,
+          "mixed": -0.04549469793330328,
+          "same_state": -0.25714016536652706
+        },
+        "single_seller_state": {
+          "AM": 0.007642685074826273,
+          "BA": -0.05490152764291884,
+          "CE": 0.006977446565218725,
+          "DF": -0.03631270767661948,
+          "ES": -0.012495280750764136,
+          "GO": -0.08931275806597191,
+          "MA": 0.33680155456526945,
+          "MG": -0.09710265421080867,
+          "MS": -0.007668308549615833,
+          "MT": -0.02341790579319244,
+          "PA": -0.0041799367628221245,
+          "PB": -0.007295531915683799,
+          "PE": -0.05626209652471974,
+          "PI": -0.00528691679054253,
+          "PR": 0.005834048598869256,
+          "RJ": 0.24040718845355638,
+          "RN": 0.011079273187516583,
+          "RO": -0.008744457069379877,
+          "RS": -0.22704053884441008,
+          "SC": -0.10614249792951216,
+          "SE": -0.004178617536795732,
+          "SP": 0.4123504443772916,
+          "__MULTIPLE_SELLERS__": -0.28077145836470235
+        }
+      },
+      "columns": [
+        "hour_sin",
+        "hour_cos",
+        "weekday_sin",
+        "weekday_cos",
+        "log1p_delay_hours",
+        "customer_state",
+        "seller_geography_bucket",
+        "single_seller_state"
+      ],
+      "intercept": -2.824006570004059,
+      "means": [
+        -0.1596464777107845,
+        -0.05381305917768359,
+        0.11821330968760892,
+        -0.02820892905327811,
+        1.2143298935397346
+      ],
+      "scales": [
+        0.6651655478929686,
+        0.7274420600382728,
+        0.7008834000696145,
+        0.7028458787253613,
+        1.443103253051595
+      ],
+      "time_weights": [
+        -0.04998988438459008,
+        -0.0028527495358691016,
+        -0.036584727357961616,
+        0.0013208302478666936,
+        0.12680020606602826
+      ]
+    },
+    "Timing": {
+      "C": 1.0,
+      "category_weights": {},
+      "columns": [
+        "hour_sin",
+        "hour_cos",
+        "weekday_sin",
+        "weekday_cos",
+        "log1p_delay_hours"
+      ],
+      "intercept": -2.5181752801402557,
+      "means": [
+        -0.1596464777107845,
+        -0.05381305917768359,
+        0.11821330968760892,
+        -0.02820892905327811,
+        1.2143298935397346
+      ],
+      "scales": [
+        0.6651655478929686,
+        0.7274420600382728,
+        0.7008834000696145,
+        0.7028458787253613,
+        1.443103253051595
+      ],
+      "time_weights": [
+        -0.06348376655777101,
+        -0.007927862823892523,
+        -0.040257800886691404,
+        0.0009379485141939111,
+        0.14025972537648962
+      ]
+    }
+  },
+  "plan": {
+    "approval_end_exclusive": "2018-06-01",
+    "approval_start": "2016-09-15",
+    "calibration": "none",
+    "candidate": "Geo",
+    "capacity": "round(0.1 * eligible month size), nearest integer, ties to even",
+    "comparators": [
+      "Timing",
+      "training_prevalence"
+    ],
+    "decision_time": "order_approved_at",
+    "delivery_end_exclusive": "2018-07-01",
+    "label": "actual calendar day later than promised calendar day",
+    "limitations": [
+      "eventual delivery is retrospective",
+      "state and seller assignment snapshots unverified",
+      "test extraction date unknown, August may be censored",
+      "monthly review is an offline simulation"
+    ],
+    "pending": "rank all eligible orders, report lower and upper bounds for unresolved outcomes",
+    "primary": "equal-month mean of known late in monthly top 10 percent / monthly review capacity",
+    "review_fraction": 0.1,
+    "scope": "Retrospective Strategy E, eligible eventually delivered orders only",
+    "secondary": [
+      "precision bounds",
+      "observed late recall",
+      "lift among observed orders",
+      "average precision",
+      "ROC AUC",
+      "Brier",
+      "log loss",
+      "mean probability gap"
+    ],
+    "test_approval_end_exclusive": "2018-09-01",
+    "test_approval_start": "2018-07-01",
+    "test_months": {
+      "2018-07": {
+        "delivery_end_exclusive": "2018-09-01",
+        "eligible": 6021
+      },
+      "2018-08": {
+        "delivery_end_exclusive": "2018-10-01",
+        "eligible": 6495
+      }
+    },
+    "ties": "fractional credit for uniform tie breaks at the review boundary",
+    "use": "ranking only, no absolute risk threshold"
+  },
+  "runtime": [
+    "3.12.10",
+    "2.6.0",
+    "1.8.0"
+  ],
+  "source_checksums": {
+    "build_stage4b.py": "832b39002548d24ee2aea07c08888e19e6219d5d7c4d4a1195897bc2720a3cbb",
+    "run_stage5a.py": "6f53d1005c03d914f8351b0ca5cd48a78ab4073133fe6d1c76b2c323409a0614",
+    "run_stage5b.py": "5c5cba60338c76845dc85fc21c01db537f639e74d9892bd3f125ca71559cb817"
+  },
+  "time_transform": "Clock hour / 24, ISO weekday minus 1 / 7, both sine then cosine, log1p delay in hours",
+  "training_late": 5837,
+  "training_prevalence": 0.07507009285695913,
+  "training_rows": 77754,
+  "unseen_categories": "zero contribution, report count separately"
+}

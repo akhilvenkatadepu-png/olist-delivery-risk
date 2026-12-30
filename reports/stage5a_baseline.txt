@@ -1,0 +1,24 @@
+OLIST | Stage 5A | Fixed timing baseline | May validation
+Runtime: {'python': '3.12.10', 'numpy': '2.6.0', 'sklearn': '1.8.0'}
+Inputs: hour_sin, hour_cos, weekday_sin, weekday_cos, log1p_delay_hours
+Training rechecked against raw orders, including labels, membership and five features.
+Training: 63,998 orders | 4,891 late | rate 7.642%
+Approvals 2016-09-15 through 2018-03-31. Deliveries before May 1. April follow-up.
+Validation: May 2018 approvals with delivery recorded before July 1. June follow-up.
+Eligible: 6,940 | observed: 6,918 | pending: 22 (0.32%)
+Observed late: 437 (6.317%) | on time: 6,481
+Eligible late-rate bounds if all pending were on time or late: 6.297% to 6.614%
+
+Metric                   Constant prior   Logistic regression
+Average precision (+)          0.063169             0.076492
+ROC AUC (+)                    0.500000             0.542663
+Brier score (-)                0.059354             0.059254
+Log loss (-)                   0.236915             0.236118
+Average prediction               7.642%               7.706%
+(+) higher is better. (-) lower is better. Metrics use observed May outcomes only.
+The comparator assigns every order the training late rate. Its average precision equals May prevalence.
+No threshold, reweighting, oversampling, tuning or candidate features.
+StandardScaler and logistic regression fitted on training rows only.
+This retrospective cohort excludes cancellations. Pending deliveries can bias metrics.
+Assumes purchase and approval times were available at approval. No July/August approvals evaluated.
+PASS | Data, fit and prediction parity checks. Predictive usefulness requires metric review.

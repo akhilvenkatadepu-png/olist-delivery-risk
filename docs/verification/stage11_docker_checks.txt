@@ -1,0 +1,22 @@
+OLIST | Stage 11 | Local Docker Compose | up
+Checking original reports and application files.
+PASS | Four report digests and both image input lists verified.
+PASS | Local Linux Docker engine and Compose 5.8.1 available. Compose file valid.
+Building the two images and waiting for their health checks.
+PASS | api container healthy.
+PASS | dashboard container healthy.
+PASS | Published HTTP endpoints, decisions, August totals and absence of /predict verified.
+PASS | All 10 API tests passed.
+PASS | Live API returned the expected model, source count and decisions
+PASS | V1 final holdout matches the archived result
+PASS | Scenario changes flags and leaves the scores fixed
+PASS | Simulated approvals and delayed outcomes stay separate
+PASS | Both exploratory studies are available
+PASS | Final evaluation rendered
+PASS | Replay starts before the outcome reveal
+PASS | August can reveal the original evaluation
+PASS | Changing month hides the previous outcome
+PASS | Both research periods rendered
+PASS | Both container test suites completed. Stage 11 verified.
+Dashboard http://127.0.0.1:18510/
+API http://127.0.0.1:18059/

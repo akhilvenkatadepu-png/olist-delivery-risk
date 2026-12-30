@@ -1,0 +1,22 @@
+OLIST | Stage 4B | Training features only
+63,998 unique aligned orders | 4,891 late | 59,107 on time
+Approvals through March 2018. Delivery before May 2018 per checked SQL and maturity flag.
+222 unresolved through March and 6,624 April approvals excluded.
+The cohort covers eligible, eventually delivered orders. No holdout inputs.
+Baseline inputs: hour_sin, hour_cos, weekday_sin, weekday_cos, log1p_delay_hours
+Clock cycles encode adjacent hours and weekdays. Delay uses log(1 + hours).
+Baseline assumes recorded purchase and approval times were available at approval.
+Disabled candidates: customer_state, seller_geography_bucket, single_seller_state, item_count, distinct_product_count, seller_count, multiple_sellers, log1p_merchandise_brl, log1p_freight_brl, freight_share_of_total, log1p_average_item_brl, category_scope, single_product_category, log1p_weight_kg, log1p_volume_litres, weight_incomplete, volume_incomplete
+Checkout, seller, location and catalog snapshots need evidence before operational use.
+Freight share = freight / (merchandise + freight). No promised date used as a predictor.
+Multiple sellers: 718. Every blank single-seller state checked.
+Blank single-category names: 1,604. Scope breakdown follows.
+  missing_category: 1,143
+  multi_category: 417
+  partial_category_coverage: 44
+  single_category: 62,394
+Missing weight: 16. Missing volume: 16. Both: 16.
+Physical blanks retained with indicators. No imputation, fitted encoding or model.
+Use order_id for one-to-one joins only. Outcomes and timestamps are separate.
+Source SHA256: 72b329efb4c1b44eff01f47e8eaf215ee87c8e7f0c5c73053f2799d3f70307e0
+PASS | Stage 4B training files validated. Candidate inputs remain disabled.

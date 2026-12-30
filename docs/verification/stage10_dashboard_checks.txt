@@ -1,0 +1,14 @@
+OLIST | Stage 10 | Streamlit and FastAPI integration
+Local ports | API 8059 | Streamlit 8510
+Starting a temporary Stage 9 API.
+PASS | Live API returned the expected model, source count and decisions
+PASS | V1 final holdout matches the archived result
+PASS | Scenario changes flags and leaves the scores fixed
+PASS | Simulated approvals and delayed outcomes stay separate
+PASS | Both exploratory studies are available
+PASS | Final evaluation rendered
+PASS | Replay starts before the outcome reveal
+PASS | August can reveal the original evaluation
+PASS | Changing month hides the previous outcome
+PASS | Both research periods rendered
+PASS | 10 integration checks and Streamlit HTTP startup verified.

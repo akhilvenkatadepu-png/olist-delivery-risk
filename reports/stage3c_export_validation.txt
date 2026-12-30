@@ -1,0 +1,66 @@
+Olist Stage 3C.1 training export
+2026-12-29T22:03:45
+Git confirmed the output is ignored and untracked.
+
+Check | observed | expected | result
+Rows | 70844 | 70844 | PASS
+Distinct nonempty order IDs | 70844 | 70844 | PASS
+Mature orders | 68277 | 68277 | PASS
+Pending orders | 2567 | 2567 | PASS
+Late mature orders | 4947 | 4947 | PASS
+On-time mature orders | 63330 | 63330 | PASS
+Pending targets exposed | 0 | 0 | PASS
+Invalid mature labels | 0 | 0 | PASS
+Approvals at or after May 1 | 0 | 0 | PASS
+Approvals before September 15, 2016 | 0 | 0 | PASS
+Exact approved schema | 28 | 28 | PASS
+Mature before April | 63998 | 63998 | PASS
+Mature before March | 57099 | 57099 | PASS
+Pending in April | 2345 | 2345 | PASS
+Invalid seller or geography fields | 0 | 0 | PASS
+Invalid maturity flags | 0 | 0 | PASS
+Inconsistent date fields | 0 | 0 | PASS
+Inconsistent category fields | 0 | 0 | PASS
+Inconsistent physical measurements | 0 | 0 | PASS
+Inconsistent item counts | 0 | 0 | PASS
+Missing customer identifiers | 0 | 0 | PASS
+
+Seller geography across training approvals
+all_interstate | 46441
+mixed | 164
+no_items | 0
+same_state | 24239
+unknown | 0
+
+Missing values by column (blank CSV fields)
+order_id | 0
+customer_unique_id | 0
+seller_id | 843
+order_approved_at | 0
+is_mature | 0
+late_delivery | 2567
+approval_month | 0
+approval_year | 0
+customer_state | 0
+single_seller_state | 843
+seller_count | 0
+seller_geography_bucket | 0
+item_count | 0
+distinct_product_count | 0
+total_merchandise_value | 0
+total_freight_value | 0
+freight_to_merchandise_ratio | 0
+average_item_value | 0
+category_scope | 0
+single_product_category | 1736
+total_weight_g | 16
+total_volume_cm3 | 16
+incomplete_weight_coverage | 0
+incomplete_dimension_coverage | 0
+promised_delivery_days | 0
+approval_delay_hours | 0
+approval_weekday | 0
+approval_hour | 0
+
+Validation checks passed 21/21
+OVERALL PASS - statistical_training.csv saved

@@ -1,0 +1,62 @@
+OLIST | STAGE 4A | Feature audit
+70,844 distinct orders in the checked export.
+Approvals from 2016-09-15 through 2018-03-31. Deliveries before 2018-05-01.
+63,998 training rows | 4,891 late | 59,107 on time
+Excluded 222 unresolved orders and all April approvals.
+
+Field roles and blank counts in the training rows
+
+Baseline | approval clock and time since purchase
+  approval_weekday                        0 blank
+  approval_hour                           0 blank
+  approval_delay_hours                    0 blank
+
+Conditional | require original checkout cart, seller assignment and quoted prices
+  item_count                              0 blank
+  distinct_product_count                  0 blank
+  seller_count                            0 blank
+  total_merchandise_value                 0 blank
+  total_freight_value                     0 blank
+  freight_to_merchandise_ratio            0 blank
+  average_item_value                      0 blank
+
+Conditional | require order-time destination and seller state snapshots
+  customer_state                          0 blank
+  single_seller_state                   718 blank
+  seller_geography_bucket                 0 blank
+
+Conditional | require order-time catalog values and missingness
+  category_scope                          0 blank
+  single_product_category             1,604 blank
+  total_weight_g                         16 blank
+  total_volume_cm3                       16 blank
+  incomplete_weight_coverage              0 blank
+  incomplete_dimension_coverage           0 blank
+
+Hold | require evidence that this was the original promise at approval
+  promised_delivery_days                  0 blank
+
+Grouping or joins only | exclude raw IDs
+  order_id                                0 blank
+  customer_unique_id                      0 blank
+  seller_id                             718 blank
+
+Chronology and diagnostics only | keep absolute dates out of the first model
+  order_approved_at                       0 blank
+  approval_month                          0 blank
+  approval_year                           0 blank
+
+Cohort filter only | derived from a future delivery
+  is_mature                               0 blank
+
+Target only | observed delivery after the promised calendar day
+  late_delivery                           0 blank
+
+Limits and rules for the first model
+This export represents eligible, eventually delivered orders. It excludes cancellations.
+The CSV omits delivery timestamps. The cutoff depends on 09_training_checked.sql.
+Baseline assumes the recorded purchase and approval times are available at approval.
+Conditional fields remain off by default. The CSV cannot prove source version history.
+Never use status, handoff, actual delivery, timing flags or reviews as predictors.
+Fit transformations on training rows only. Keep all validation and test data separate.
+PASS | Stage 4A schema, cohort and baseline input checks. No model fitted.

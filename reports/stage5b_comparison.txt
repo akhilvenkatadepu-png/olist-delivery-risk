@@ -1,0 +1,36 @@
+OLIST | 5B | Retrospective feature comparison only
+63,998 training orders. All 17 candidate values checked against raw inputs per order.
+May: 6,918 observed, 437 late. 22 unresolved excluded. No June-August approvals evaluated.
+Each + row adds only the named block(s) to Timing. Geography includes destination.
+Cart includes order counts, seller count, multiple-seller flag and monetary features.
+Catalog includes category scope, name, measurements and coverage flags.
+Train-only medians, scaling and one-hot encoding. Fixed logistic regression C=1.
+AP and AUC higher is better. Brier and log loss lower is better.
+Mean = mean predicted risk. Gap = mean minus observed rate, in percentage points.
+
+Model                  AP       AUC      Brier   Log loss     Mean    Gap(pp)
+Constant prior     0.063169  0.500000  0.059354  0.236915   7.642%     1.326
+Timing             0.076492  0.542663  0.059254  0.236118   7.706%     1.389
++ Destination      0.082826  0.599913  0.059485  0.235091   7.317%     1.000
++ Geography        0.104773  0.641372  0.058833  0.230478   7.485%     1.169
++ Cart             0.080836  0.586036  0.059293  0.234466   7.511%     1.194
++ Catalog          0.072146  0.551666  0.059466  0.236971   7.847%     1.530
++ Geo and cart     0.104457  0.643727  0.058885  0.230116   7.441%     1.124
++ All candidates   0.101360  0.640032  0.059248  0.231997   7.581%     1.264
+
+Illustrative review of the highest 692 scores among observed May orders (~10%).
+Expected late count uses random tie breaking. Lift is precision divided by prevalence.
+Model                Late found    Precision     Recall      Lift
+Constant prior           43.71        6.32%     10.00%      1.00x
+Timing                   59.00        8.53%     13.50%      1.35x
++ Destination            50.00        7.23%     11.44%      1.14x
++ Geography              78.00       11.27%     17.85%      1.78x
++ Cart                   74.00       10.69%     16.93%      1.69x
++ Catalog                52.00        7.51%     11.90%      1.19x
++ Geo and cart           81.00       11.71%     18.54%      1.85x
++ All candidates         88.00       12.72%     20.14%      2.01x
+
+Historical availability of all 17 candidate fields remains unverified.
+Only eventually delivered orders qualify. Results are exploratory on one reused validation month.
+The 10% review capacity is illustrative. No threshold, deployment, model replacement or final test.
+PASS | Cohorts, feature parity and timing baseline verified. No model promoted.

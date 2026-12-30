@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olist | Evidence API</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#14363e;font:16px/1.5 system-ui,sans-serif}main{max-width:1070px;padding:30px 4%;margin:auto}header,nav,.bar,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid #adbdb7;font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:1.5px}
+header b{display:inline-block;background:#06675e;color:white;border-radius:5px;padding:5px 10px;margin-right:12px}
+a{color:#00635b;text-underline-offset:4px}h1{font:normal clamp(38px,5vw,58px)/1.09 Georgia,serif;letter-spacing:-1.4px;margin:30px 0 12px}
+h2{font-size:21px;margin:0 0 8px;letter-spacing:-.4px}p{margin:8px 0 14px}#lead{max-width:780px;color:#3f5a60;font-size:17px}
+nav{justify-content:flex-start;gap:6px;margin:26px 0 12px}
+button,select,input{font:inherit;color:#14363e;border:1px solid #b9c8c4;border-radius:6px;background:white;padding:9px 13px;font-weight:600}
+button,select,summary{cursor:pointer}button[aria-pressed=true],button[type=submit]{background:#00665c;color:white;border-color:#00665c}
+:focus-visible{outline:3px solid #c6522e;outline-offset:3px}
+article{background:white;border:1px solid #d9e1dd;border-radius:12px;padding:22px 24px}.controls{justify-content:flex-start;align-items:end;margin-bottom:18px}
+label{font-size:13px;color:#476267;font-weight:650}input,select{display:block;font-size:15px;margin-top:4px}input{width:116px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);color:white;background:#143741;gap:14px;padding:19px;border-radius:9px;margin:14px 0}
+.kpis span,.kpis small{display:block;color:#e3f1ec;font-size:13px}.kpis b{font-size:28px;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e0e7e3;padding:9px 4px;text-align:right}td:first-child,th:first-child{text-align:left}
+.bar{background:#ecf3ef;padding:10px 13px;border-radius:6px;font-size:14px;margin-top:20px;justify-content:flex-start;overflow-wrap:anywhere}
+code{font:13px monospace;color:#116657}summary{font-weight:650;padding:15px 0 2px}pre{font-size:13px;background:#112f38;color:#f5faf7;border-radius:7px;padding:14px;overflow:auto;max-height:360px}
+footer,.muted{font-size:14px;color:#50656a}footer{margin-top:20px}#status{color:#09645a}
+.alert{color:#943719;font-weight:700}#error{color:#922c16}
+@media(max-width:670px){.kpis{grid-template-columns:1fr;gap:10px}.kpis b{font-size:23px}article{padding:14px}button{font-size:14px;padding:9px}table{font-size:12px}td,th{padding:8px 1px}nav{gap:4px}header{font-size:11px}.controls{gap:9px}input{width:105px}}
+</style></head>
+<body><main>
+<header><div><b>Olist</b> Evidence API</div><div id="status">Checking reports…</div><a href="/docs">Swagger docs</a></header>
+<h1>Delivery risk research</h1>
+<p id="lead">Compare the frozen model with its benchmarks. Explore what the team could see at approval, then check the later outcomes.</p>
+<nav aria-label="Evidence views"><button data-tab="experiments">Experiments</button><button data-tab="monitoring">Monitoring</button><button data-tab="outcomes">Outcomes</button><button data-tab="decision">Decision</button></nav>
+<article><form id="options" class="controls"></form>
+<div id="error" role="alert"></div><div id="content" aria-live="polite"></div>
+<div class="bar"><code>GET</code><a id="direct" href="/health">/health</a></div>
+<details><summary>View JSON response</summary><pre id="raw"></pre></details>
+</article><footer>Historical Olist data · Local read-only service · V1 rejected · V2 research only<br>
+The monitoring simulation covers scorable approvals. Outcome metrics use the separate, eventually delivered evaluation group.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), pct=v=>(100*v).toFixed(2)+'%', n=v=>v.toLocaleString('en-US');
+let tab='experiments',month='2018-08',stage='5G',token=0;
+const cards=items=>'<div class="kpis">'+items.map(([title,v,caption])=>'<div><span>'+title+'</span><b>'+v+'</b><small>'+caption+'</small></div>').join('')+'</div>';
+async function get(url){const r=await fetch(url); if(!r.ok)throw Error('HTTP '+r.status+' — check the request parameters.');return r.json()}
+function select(id,name,items,val){return '<label>'+name+'<select id="'+id+'">'+items.map(([k,v])=>'<option value="'+k+'" '+(k===val?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+function choose(view){
+ tab=view;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===view)));
+ let f='';
+ if(tab==='experiments')f=select('stage','Evaluation',[['5G','5G · Frozen V1 holdout'],['6C','6C · Six development months'],['6D','6D · June replay']],stage);
+ if(['monitoring','outcomes'].includes(tab))f=select('period','Approval month',[['2018-07','July 2018'],['2018-08','August 2018']],month);
+ if(tab==='monitoring')f+='<label>Promise shift (pp)<input id="promise" type="number" min="0.01" max="100" step="0.01" value="5" required></label><label>Score shift<input id="score" type="number" min="0.001" max="1" step="0.001" value="0.10" required></label><button type="submit">Update alerts</button>';
+ $('options').innerHTML=f;
+ if($('period'))$('period').onchange=()=>{month=$('period').value;load()};
+ if($('stage'))$('stage').onchange=()=>{stage=$('stage').value;load()};
+ load()
+}
+async function load(){
+ const id=++token;
+ let url='/api/v1/'+tab;
+ if(tab==='experiments')url+='/'+stage;
+ if(['monitoring','outcomes'].includes(tab))url+='/'+month;
+ if(tab==='monitoring')url+='?'+new URLSearchParams({short_limit_pp:$('promise').value,score_limit:$('score').value});
+ $('direct').href=url;$('direct').textContent=url;$('error').textContent='';$('content').textContent='Loading…';$('raw').textContent='';
+ try{
+ const d=await get(url);if(id!==token)return;
+ $('raw').textContent=JSON.stringify(d,null,2);
+ let html='';
+ if(tab==='experiments'){
+ html='<h2>'+d.period+' · '+(stage==='5G'?'Final V1 test':'Development study')+'</h2><p>'+n(d.eligible)+' eligible orders · '+n(d.review_slots)+' review slots · '+d.precision_aggregation+'</p><table><thead><tr><th>Run</th><th>Late found</th><th>Min precision</th><th>Max precision</th></tr></thead><tbody>'+d.results.map(r=>'<tr><td>'+r.configuration+'</td><td>'+n(r.known_late_found)+'</td><td>'+pct(r.precision_lower)+'</td><td>'+pct(r.precision_upper)+'</td></tr>').join('')+'</tbody></table><p class="muted">Lower and upper bounds show how pending outcomes affect review precision. Prior gives the random expectation. Compare runs within this table.</p>';
+ html+='<p class="alert">'+(stage==='5G'?'V1 fell below both benchmarks.':'Exploratory only. The original test informed the V2 hypothesis.')+'</p>';
+ }else if(tab==='monitoring'){
+ const x=d.current;
+ html='<h2>Approval signals · '+d.month+'</h2>'+cards([['Approvals',n(x.approvals),n(x.scored)+' scored'],['Short promises',pct(x.short_share),x.short_change_pp.toFixed(2)+' pp above reference'],['Score shift',x.score_total_variation.toFixed(4),'Total variation']]);
+ html+='<p>Reference period '+d.reference+'. The review simulation selected '+x.review_slots+' orders.</p><p><b>Promise change</b> '+(d.short_shift_alert?'requires review':'below threshold')+' · <b>Score shift</b> '+(d.score_shift_alert?'requires review':'below threshold')+'</p><p>Routes with ≥10% of scored orders and zero reviews — '+(d.uncovered_routes.join(', ')||'none')+'.</p><p>'+x.unscored+' approvals lacked items. '+x.issues.missing_or_past_promise+' promises were missing or already past.</p><p class="muted">'+d.note+'</p>';
+ }else if(tab==='outcomes'){
+ const x=d.metrics;
+ html='<h2>Deliveries recorded before '+x.cutoff_exclusive+'</h2><p>'+n(x.eligible)+' eligible orders · '+x.slots+' review slots · '+x.pending+' unresolved</p>'+cards([['Known delays found',x.found+' / '+x.late,pct(d.recall)+' recall'],['Missed delays',x.missed,'Outside the queue'],['Random expectation',d.expected_random_confirmed.toFixed(2),'Known delays found']])+'<p>Precision bounds for V1 span '+pct(x.precision_low)+' to '+pct(x.precision_high)+'.</p><p class="alert">'+(x.below_random_even_at_upper_bound?'V1 performed below random review.':'The conservative below-random rule did not trigger.')+'</p><p class="muted">'+d.note+'</p>';
+ }else{html='<h2>Keep both versions out of operations</h2><p>'+d.explanation+'</p><p class="muted">The service exposes historical evidence only. No order-level scoring endpoint is available.</p>'}
+ $('content').innerHTML=html;
+ }catch(e){if(id===token){$('content').textContent='';$('error').textContent=String(e)}}
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>choose(b.dataset.tab));
+$('options').onsubmit=e=>{e.preventDefault();load()};
+get('/health').then(h=>$('status').textContent=h.verified_reports+' reports verified').catch(()=>$('status').textContent='Server unavailable');choose('experiments');
+</script></body></html>

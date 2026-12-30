@@ -1,0 +1,15 @@
+OLIST | Stage 5F | Frozen retrospective ranking experiment
+Pre-June approvals, outcomes strictly before July 1, 2018. June for delivery follow-up.
+Eligible: 77,784 | pending: 30 | fitted: 77,754
+Pending through April: 8 | May pending: 22
+Observed late: 5,837 | observed on time: 71,917 | prior: 7.507%
+Earlier training cohort: 63,998 timing, geography and target rows reconciled.
+Selected: Geo logistic C=0.01. Five timing inputs and three state features.
+Benchmarks: timing-only C=1 and training prevalence. Raw scores, no sigmoid.
+JSON scores reproduce sklearn for both models on all refit rows.
+Planned test: July and August 2018, one month follow-up per approval month.
+Monthly top 10% with fractional boundary ties. Primary: equal-month mean lower precision bound.
+Conditions on eventual delivery. Historical availability of seller and destination states unconfirmed.
+Ranks are exploratory. No fixed probability threshold or operational deployment.
+Frozen JSON checksum: 34ebd064933c6fd4b4142ebae9c43098f40f7326643446133718afc2202642ee
+PASS | Refit and policy saved. No June or later approval outcomes evaluated.

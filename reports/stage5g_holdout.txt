@@ -1,0 +1,45 @@
+OLIST | Stage 5G | Frozen July-August 2018 holdout
+Stage 5F SHA256 34ebd064933c6fd4b4142ebae9c43098f40f7326643446133718afc2202642ee
+Geo = selected C=0.01 logistic model. Timing = C=1. Prior = constant training late rate.
+Primary: equal-month mean lower precision at 10%. Upper assumes all selected pending orders were late.
+Model       Primary     Upper     Known late found     Queue pending
+Geo          3.193%    3.443%               40.00              3.00
+Timing       4.061%    4.227%               52.00              2.00
+Prior        4.579%    4.728%               58.13              1.80
+
+Paired difference in monthly mean precision. Bounds reflect unknown labels, not sampling uncertainty.
+Geo minus Timing: [-1.034, -0.619] percentage points
+Geo minus Prior: [-1.510, -1.161] percentage points
+
+2018-07 | deliveries before 2018-09-01
+Eligible 6,021 | observed 6,003 | pending 18 | observed late 175 (2.915%) | review 602
+Unseen geography values (zero contribution): customer_state=0, seller_geography_bucket=0, single_seller_state=0
+Model     Late found   Pending    Lower    Upper   Recall   Lift
+Geo           19.00      3.00    3.16%    3.65%   10.86%   1.09x
+Timing        10.00      2.00    1.66%    1.99%    5.71%   0.57x
+Prior         17.50      1.80    2.91%    3.21%   10.00%   1.00x
+Model          AP       AUC      Brier    Log loss   Mean risk    Gap(pp)
+Geo       0.032322  0.523082   0.031648   0.153826     7.474%     +4.559
+Timing    0.026528  0.476260   0.030825   0.153636     7.755%     +4.840
+Prior     0.029152  0.500000   0.030411   0.151247     7.507%     +4.592
+
+2018-08 | deliveries before 2018-10-01
+Eligible 6,495 | observed 6,495 | pending 0 | observed late 406 (6.251%) | review 650
+Unseen geography values (zero contribution): customer_state=0, seller_geography_bucket=0, single_seller_state=0
+Model     Late found   Pending    Lower    Upper   Recall   Lift
+Geo           21.00      0.00    3.23%    3.23%    5.17%   0.52x
+Timing        42.00      0.00    6.46%    6.46%   10.34%   1.03x
+Prior         40.63      0.00    6.25%    6.25%   10.01%   1.00x
+Model          AP       AUC      Brier    Log loss   Mean risk    Gap(pp)
+Geo       0.049375  0.403246   0.061165   0.251153     6.788%     +0.537
+Timing    0.068663  0.514466   0.058759   0.234925     7.454%     +1.203
+Prior     0.062510  0.500000   0.058760   0.235017     7.507%     +1.256
+
+Notes
+Review ranks include unresolved outcomes. Ties get fractional credit. Prior is expected random selection.
+Recall = known late selected / known late total. Lift compares late rates on observed outcomes only.
+AP, ROC AUC, Brier, log loss and probability gaps use observed outcomes. Gap = mean predicted minus actual.
+Monthly offline review simulation only. No measured intervention effects. No absolute risk threshold.
+Retrospective eventually delivered cohort only. Historical seller and destination snapshots unverified.
+Unknown extraction date means recent deliveries can be underrepresented.
+PASS | Frozen artifacts and evaluation checks passed. No retraining or parameter changes.

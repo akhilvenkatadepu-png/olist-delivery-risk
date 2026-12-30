@@ -1,0 +1,18 @@
+OLIST | Stage 9 | FastAPI checks
+test_bad_requests (test_stage9_api.EvidenceAPI.test_bad_requests) ... ok
+test_decision (test_stage9_api.EvidenceAPI.test_decision) ... ok
+test_delayed_cohort (test_stage9_api.EvidenceAPI.test_delayed_cohort) ... ok
+test_development_results (test_stage9_api.EvidenceAPI.test_development_results) ... ok
+test_health_and_console (test_stage9_api.EvidenceAPI.test_health_and_console) ... ok
+test_holdout (test_stage9_api.EvidenceAPI.test_holdout) ... ok
+test_missing_or_modified_reports (test_stage9_api.EvidenceAPI.test_missing_or_modified_reports) ... ok
+test_openapi_read_only (test_stage9_api.EvidenceAPI.test_openapi_read_only) ... ok
+test_scenario_does_not_change_scores (test_stage9_api.EvidenceAPI.test_scenario_does_not_change_scores) ... ok
+test_signals_exclude_outcomes (test_stage9_api.EvidenceAPI.test_signals_exclude_outcomes) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.405s
+
+OK
+
+PASS | API tests only. HTTP startup is a separate step.

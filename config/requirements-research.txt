@@ -1,0 +1,3 @@
+# Research environment used in the Windows replay. Use Python 3.12.
+numpy==2.6.0
+scikit-learn==1.8.0

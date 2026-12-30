@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+# These files are fingerprinted by the historical evaluation. Preserve all bytes.
+/models/stage5f_frozen.json -text
+/scripts/build_stage4b.py -text
+/scripts/run_stage5a.py -text
+/scripts/run_stage5b.py -text

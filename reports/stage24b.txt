@@ -1,0 +1,121 @@
+SET
+SET
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+COMMENT
+COMMENT
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+                      label                       | observed | expected | result 
+--------------------------------------------------+----------+----------+--------
+ 01 raw.category_translation                      |       71 |       71 | PASS
+ 01 raw.customers                                 |    99441 |    99441 | PASS
+ 01 raw.geolocation                               |  1000163 |  1000163 | PASS
+ 01 raw.order_items                               |   112650 |   112650 | PASS
+ 01 raw.order_payments                            |   103886 |   103886 | PASS
+ 01 raw.order_reviews                             |    99224 |    99224 | PASS
+ 01 raw.orders                                    |    99441 |    99441 | PASS
+ 01 raw.products                                  |    32951 |    32951 | PASS
+ 01 raw.sellers                                   |     3095 |     3095 | PASS
+ 02 staging.stg_category_translation              |       71 |       71 | PASS
+ 02 staging.stg_customers                         |    99441 |    99441 | PASS
+ 02 staging.stg_order_items                       |   112650 |   112650 | PASS
+ 02 staging.stg_order_payments                    |   103886 |   103886 | PASS
+ 02 staging.stg_order_reviews                     |    99224 |    99224 | PASS
+ 02 staging.stg_orders                            |    99441 |    99441 | PASS
+ 02 staging.stg_products                          |    32951 |    32951 | PASS
+ 02 staging.stg_sellers                           |     3095 |     3095 | PASS
+ 03 category_translation missing or repeated keys |        0 |        0 | PASS
+ 03 customers missing or repeated keys            |        0 |        0 | PASS
+ 03 order_items missing or repeated keys          |        0 |        0 | PASS
+ 03 order_payments missing or repeated keys       |        0 |        0 | PASS
+ 03 order_reviews missing or repeated keys        |        0 |        0 | PASS
+ 03 orders missing or repeated keys               |        0 |        0 | PASS
+ 03 products missing or repeated keys             |        0 |        0 | PASS
+ 03 sellers missing or repeated keys              |        0 |        0 | PASS
+ 04 order_items unmatched order_id                |        0 |        0 | PASS
+ 04 order_items unmatched product_id              |        0 |        0 | PASS
+ 04 order_items unmatched seller_id               |        0 |        0 | PASS
+ 04 order_payments unmatched order_id             |        0 |        0 | PASS
+ 04 order_reviews unmatched order_id              |        0 |        0 | PASS
+ 04 orders unmatched customer_id                  |        0 |        0 | PASS
+ 05 missing customer identity or ZIP              |        0 |        0 | PASS
+ 05 missing geolocation ZIP                       |        0 |        0 | PASS
+ 05 missing order attributes                      |        0 |        0 | PASS
+ 05 missing seller ZIP                            |        0 |        0 | PASS
+ 06 distinct ZIP prefixes                         |    19015 |    19015 | PASS
+ 06 duplicate rows removed                        |   261831 |   261831 | PASS
+ 06 known customer ZIP gaps                       |      278 |      278 | PASS
+ 06 known seller ZIP gaps                         |        7 |        7 | PASS
+ 06 products with untranslated categories         |       13 |       13 | PASS
+ 06 unique original geolocations                  |   738332 |   738332 | PASS
+ 07 invalid weight                                |        4 |        4 | PASS
+ 07 missing cleaned weight                        |        6 |        6 | PASS
+ 07 original missing weight                       |        2 |        2 | PASS
+ 07 weight transformation errors                  |        0 |        0 | PASS
+ 07 zero weight                                   |        4 |        4 | PASS
+ 08 comparable approved                           |    96456 |    96456 | PASS
+ 08 comparable approved late                      |     6534 |     6534 | PASS
+ 08 comparable delivered                          |    96470 |    96470 | PASS
+ 08 contradictory flags or inclusion rules        |        0 |        0 | PASS
+ 08 delivered                                     |    96478 |    96478 | PASS
+ 08 distinct quality order IDs                    |    99441 |    99441 | PASS
+ 08 early delivery                                |       61 |       61 | PASS
+ 08 early handoff                                 |     1350 |     1350 | PASS
+ 08 early promise                                 |        4 |        4 | PASS
+ 08 missing handoff                               |        1 |        1 | PASS
+ 08 orders in quality view                        |    99441 |    99441 | PASS
+ 08 overlap of early delivery and promise         |        3 |        3 | PASS
+ 08 reversed                                      |       23 |       23 | PASS
+ 08 timing union                                  |     1375 |     1375 | PASS
+ 09 already delivered                             |       61 |       61 | PASS
+ 09 expired promise only                          |        1 |        1 | PASS
+ 09 missing approval or delivery date             |       22 |       22 | PASS
+ 09 not delivered                                 |     2963 |     2963 | PASS
+ 10 distinct primary orders                       |    96394 |    96394 | PASS
+ 10 late rate percent                             |    6.776 |    6.776 | PASS
+ 10 missing or nonbinary labels                   |        0 |        0 | PASS
+ 10 order or label mismatches against raw         |        0 |        0 | PASS
+ 10 primary late                                  |     6532 |     6532 | PASS
+ 10 primary on time                               |    89862 |    89862 | PASS
+ 10 primary orders                                |    96394 |    96394 | PASS
+ 11 strict late                                   |     6508 |     6508 | PASS
+ 11 strict membership mismatches                  |        0 |        0 | PASS
+ 11 strict orders                                 |    95081 |    95081 | PASS
+ 11 strict rate percent                           |    6.845 |    6.845 | PASS
+ 12 unexpected columns in modeling view           |        0 |        0 | PASS
+(76 rows)
+
+             reason              | orders 
+---------------------------------+--------
+ eligible                        |  96394
+ not_delivered                   |   2963
+ delivered_at_or_before_approval |     61
+ missing_approval                |     14
+ missing_actual_delivery         |      8
+ estimated_before_approval_day   |      1
+(6 rows)
+
+   validation    | checks_passed | primary_orders | late_orders | late_pct 
+-----------------+---------------+----------------+-------------+----------
+ Stage 2.4B PASS |            76 |          96394 |        6532 |    6.776
+(1 row)
+

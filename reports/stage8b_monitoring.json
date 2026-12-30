@@ -1,0 +1,219 @@
+{
+  "scope": "offline post-test diagnostics",
+  "model_sha256": "34ebd064933c6fd4b4142ebae9c43098f40f7326643446133718afc2202642ee",
+  "decision": "V1 rejected",
+  "illustrative_limits": {
+    "short_promise_change_pp": 5.0,
+    "score_total_variation": 0.1,
+    "min_route_share_for_zero_review_alert": 0.1
+  },
+  "score_bin_edges": [
+    0.0,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.125,
+    0.15,
+    0.175,
+    0.2,
+    1.0
+  ],
+  "no_approval_timestamp": 160,
+  "inputs": [
+    {
+      "period": "2018-04 to 2018-06",
+      "approvals": 20008,
+      "scored": 19976,
+      "unscored": 32,
+      "issues": {
+        "bad_purchase_time": 0,
+        "missing_destination": 0,
+        "no_items": 32,
+        "missing_seller_state": 0,
+        "missing_or_past_promise": 0
+      },
+      "unseen_categories": {
+        "customer_state": 0,
+        "seller_geography_bucket": 0,
+        "single_seller_state": 0
+      },
+      "short_count": 111,
+      "promise_count": 20008,
+      "short_share": 0.005547780887644942,
+      "score_mean": 0.07326121184130599,
+      "score_p90": 0.13869711096494114,
+      "score_histogram": [
+        325,
+        7761,
+        4648,
+        2723,
+        1733,
+        1605,
+        901,
+        260,
+        20
+      ],
+      "review_slots": 1998,
+      "routes": {
+        "same_state": {
+          "orders": 7868,
+          "review_slots": 0.0
+        },
+        "all_interstate": {
+          "orders": 12048,
+          "review_slots": 1998.0
+        },
+        "mixed": {
+          "orders": 60,
+          "review_slots": 0.0
+        }
+      }
+    },
+    {
+      "period": "2018-07",
+      "approvals": 6176,
+      "scored": 6164,
+      "unscored": 12,
+      "issues": {
+        "bad_purchase_time": 0,
+        "missing_destination": 0,
+        "no_items": 12,
+        "missing_seller_state": 0,
+        "missing_or_past_promise": 0
+      },
+      "unseen_categories": {
+        "customer_state": 0,
+        "seller_geography_bucket": 0,
+        "single_seller_state": 0
+      },
+      "short_count": 216,
+      "promise_count": 6176,
+      "short_share": 0.034974093264248704,
+      "score_mean": 0.07472908645422327,
+      "score_p90": 0.1379934901837908,
+      "score_histogram": [
+        92,
+        2156,
+        1563,
+        901,
+        588,
+        499,
+        247,
+        109,
+        9
+      ],
+      "review_slots": 616,
+      "routes": {
+        "same_state": {
+          "orders": 2317,
+          "review_slots": 0.0
+        },
+        "all_interstate": {
+          "orders": 3829,
+          "review_slots": 616.0
+        },
+        "mixed": {
+          "orders": 18,
+          "review_slots": 0.0
+        }
+      },
+      "short_change_pp": 2.9426312376603763,
+      "score_total_variation": 0.0451202377310917,
+      "review_prompts": [
+        "Check incomplete inputs and invalid dates",
+        "Inspect zero review coverage for same_state"
+      ]
+    },
+    {
+      "period": "2018-08",
+      "approvals": 6620,
+      "scored": 6607,
+      "unscored": 13,
+      "issues": {
+        "bad_purchase_time": 0,
+        "missing_destination": 0,
+        "no_items": 13,
+        "missing_seller_state": 0,
+        "missing_or_past_promise": 6
+      },
+      "unseen_categories": {
+        "customer_state": 0,
+        "seller_geography_bucket": 0,
+        "single_seller_state": 0
+      },
+      "short_count": 1321,
+      "promise_count": 6614,
+      "short_share": 0.19972785001511945,
+      "score_mean": 0.0679541212992459,
+      "score_p90": 0.1275536830524912,
+      "score_histogram": [
+        107,
+        2967,
+        1493,
+        852,
+        483,
+        439,
+        201,
+        59,
+        6
+      ],
+      "review_slots": 661,
+      "routes": {
+        "same_state": {
+          "orders": 2955,
+          "review_slots": 0.0
+        },
+        "all_interstate": {
+          "orders": 3624,
+          "review_slots": 661.0
+        },
+        "mixed": {
+          "orders": 28,
+          "review_slots": 0.0
+        }
+      },
+      "short_change_pp": 19.41800691274745,
+      "score_total_variation": 0.060552949599758855,
+      "review_prompts": [
+        "Check incomplete inputs and invalid dates",
+        "Check changes to delivery promises and their timestamps",
+        "Inspect zero review coverage for same_state"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "month": "2018-07",
+      "cutoff_exclusive": "2018-09-01",
+      "eligible": 6021,
+      "known": 6003,
+      "pending": 18,
+      "late": 175,
+      "slots": 602,
+      "found": 19.0,
+      "missed": 156.0,
+      "precision_low": 0.03156146179401993,
+      "precision_high": 0.036544850498338874,
+      "random_low": 0.029064939378840724,
+      "random_high": 0.03205447600066434,
+      "below_random_even_at_upper_bound": false
+    },
+    {
+      "month": "2018-08",
+      "cutoff_exclusive": "2018-10-01",
+      "eligible": 6495,
+      "known": 6495,
+      "pending": 0,
+      "late": 406,
+      "slots": 650,
+      "found": 21.0,
+      "missed": 385.0,
+      "precision_low": 0.03230769230769231,
+      "precision_high": 0.03230769230769231,
+      "random_low": 0.06250962278675905,
+      "random_high": 0.06250962278675905,
+      "below_random_even_at_upper_bound": true
+    }
+  ]
+}

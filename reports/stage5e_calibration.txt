@@ -1,0 +1,35 @@
+OLIST | Stage 5E | Historical follow-up and probability calibration
+Python 3.12.10, sklearn 1.8.0, numpy 2.6.0
+Six original ranking folds. All three configurations use C=0.01.
+Queue follow-up | same orders, same scores, same 10% capacity
+Original = each monthly outcome cutoff. Updated = deliveries before May 1, 2018.
+Each row shows known late and pending in the queue, then mean monthly precision bounds.
+Model        Original        Updated      Original bounds       Updated bounds
+Geo        628.0/244.0    792.0/ 67.0   15.92%.. 22.00%     20.06%.. 21.66%
+GeoCart    596.0/266.0    771.0/ 74.0   15.09%.. 21.74%     19.54%.. 21.32%
+All        599.0/275.0    784.0/ 71.0   15.19%.. 22.05%     19.88%.. 21.58%
+
+Paired difference in mean precision, Geo minus comparator, after follow-up.
+Shared pending orders cancel. Bounds cover possible outcomes, not sampling variation.
+Geo minus GeoCart: [+0.012, +0.846] percentage points
+Geo minus All: [-0.277, +0.533] percentage points
+
+Forward calibration check | Geo, C=0.01 | 3 development months
+Sigmoid uses earlier out-of-fold scores with one intervening month and available labels.
+Reported rates and losses use observed outcomes only. Lower Brier and log loss are better.
+Month     Cal N  Eval N  Actual    Raw    Sigmoid    Brier raw / sigmoid    Log loss raw / sigmoid
+2018-01   11302    6819   3.80%   4.61%  11.04%    0.036330 / 0.043109      0.159109 / 0.194203
+2018-02   17182    6239   9.67%   5.34%  16.74%    0.086882 / 0.091145      0.316599 / 0.322640
+2018-03   24065    6899  17.21%   5.18%   9.10%    0.153370 / 0.144578      0.531681 / 0.470858
+Equal-month mean Brier: raw 0.092194, sigmoid 0.092944
+Equal-month mean log loss: raw 0.335796, sigmoid 0.329234
+Both losses improved in 1/3 months.
+Rule: preserve ranking and queues, reduce both mean losses and improve both in at least 2 months.
+Provisional probability choice for Geo: raw logistic
+Positive slope verified. All three 10% queues were unchanged.
+A fixed probability threshold needs an intervention cost and benefit. None was fitted.
+
+Development diagnostics only. Model selection used these months, so estimates may be optimistic.
+Changing late rates, unresolved outcomes and eventual-delivery selection limit interpretation.
+Extra features still require approval-time verification. No May or later approvals evaluated.
+PASS | Queue counts reconciled. No saved model changed. No final test performed.

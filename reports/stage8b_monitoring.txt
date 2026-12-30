@@ -1,0 +1,55 @@
+OLIST | Stage 8B | Offline monitoring of frozen V1
+A. Input and score checks, all timestamped approvals, no delivery/status filter.
+Rows without approval timestamp across the entire export: 160.
+Static geography and original promises at approval are unverified. Promise is diagnostic only.
+Short = 0-7 days / valid promises. Missing-field counts can overlap.
+Score shift = half the sum of absolute differences in score-bin shares (0 to 1).
+Illustrative prompts set after the failure: 5 pp promise change, 0.10 score shift,
+zero reviews for a route with at least 10% of scored orders, or input issues.
+The April-June reference is pooled and overlaps training. No independent evaluation.
+
+2018-04 to 2018-06
+Approvals 20,008 | scored 19,976 | unscored 32
+Short 111/20,008 (0.55%) | mean score 7.33% | P90 13.87%
+Input issues: bad_purchase_time=0, missing_destination=0, no_items=32, missing_seller_state=0, missing_or_past_promise=0
+Unseen: customer_state=0, seller_geography_bucket=0, single_seller_state=0
+
+2018-07
+Approvals 6,176 | scored 6,164 | unscored 12
+Short 216/6,176 (3.50%) | mean score 7.47% | P90 13.80%
+Input issues: bad_purchase_time=0, missing_destination=0, no_items=12, missing_seller_state=0, missing_or_past_promise=0
+Unseen: customer_state=0, seller_geography_bucket=0, single_seller_state=0
+Short change +2.94 pp | score shift 0.0451
+  same_state: 2,317 orders, 0.0 simulated review slots
+  all_interstate: 3,829 orders, 616.0 simulated review slots
+  mixed: 18 orders, 0.0 simulated review slots
+  CHECK | Check incomplete inputs and invalid dates
+  CHECK | Inspect zero review coverage for same_state
+
+2018-08
+Approvals 6,620 | scored 6,607 | unscored 13
+Short 1,321/6,614 (19.97%) | mean score 6.80% | P90 12.76%
+Input issues: bad_purchase_time=0, missing_destination=0, no_items=13, missing_seller_state=0, missing_or_past_promise=6
+Unseen: customer_state=0, seller_geography_bucket=0, single_seller_state=0
+Short change +19.42 pp | score shift 0.0606
+  same_state: 2,955 orders, 0.0 simulated review slots
+  all_interstate: 3,624 orders, 661.0 simulated review slots
+  mixed: 28 orders, 0.0 simulated review slots
+  CHECK | Check incomplete inputs and invalid dates
+  CHECK | Check changes to delivery promises and their timestamps
+  CHECK | Inspect zero review coverage for same_state
+
+B. Delayed outcome checks from Stage 5G. Separate, eventually delivered cohort.
+These are the original 5G queues, not outcomes for the all-approval queues above.
+Bounds vary unresolved outcomes only. They do not measure sampling uncertainty.
+2018-07 | deliveries before 2018-09-01 | 18 pending
+  Detected 19/175 known late | missed 156
+  Geo 3.16%-3.65% | random expectation 2.91%-3.21%
+  Conservative below-random rule did not trigger
+2018-08 | deliveries before 2018-10-01 | 0 pending
+  Detected 21/406 known late | missed 385
+  Geo 3.23%-3.23% | random expectation 6.25%-6.25%
+  BELOW RANDOM even with the most favorable unresolved outcomes
+
+Monitoring completed. V1 remains rejected. No operational use or model changes.
+A change in inputs warrants investigation. It cannot establish performance loss.

@@ -1,0 +1,87 @@
+OLIST   /   STAGE 3C.2   /   EXPLORATORY TRAINING ANALYSIS
+Approval start 2016-09-15. All windows use deliveries recorded before 2018-05-01.
+Only retrospectively eligible orders are represented. Pending outcomes stay blank.
+The windows overlap. Shortening the window also changes the calendar mix.
+
+TRAINING WINDOWS
+Approval before | Eligible | Mature | Pending | Late | Mature rate [95% Wilson CI] | All-eligible bounds
+2018-05-01 | 70844 | 68277 | 2567 | 4947 | 7.245% [7.053, 7.442] | 6.983% to 10.606%
+2018-04-01 | 64220 | 63998 | 222 | 4891 | 7.642% [7.439, 7.851] | 7.616% to 7.962%
+2018-03-01 | 57137 | 57099 | 38 | 3704 | 6.487% [6.288, 6.692] | 6.483% to 6.549%
+
+SIX EXPLORATORY COMPARISONS   /   THROUGH APRIL
+A is the first group, B is the reference. Rates use observed outcomes only.
+RR is the risk ratio and OR is the odds ratio. Intervals are nominal 95% log intervals.
+Pearson chi-square uses 1 df. Holm adjusts within these six comparisons only.
+Comparisons were chosen after EDA. Intervals and tests assume independent orders.
+Shared buyers, sellers and dates can make these intervals too narrow.
+Bounds assign every pending order first on time, then late. These are not confidence intervals.
+
+All interstate / same state
+A 3939/44367 late, 8.878% [8.617, 9.146]. B 1007/23751 late, 4.240% [3.991, 4.504].
+Difference +4.638 percentage points. RR 2.094 [1.958, 2.240]. OR 2.201 [2.050, 2.363].
+Chi-square 494.2666, p 1.6805e-109, Holm p 8.4027e-109.
+A pending 2074/46441, rate bounds 8.482% to 12.948%.
+B pending 488/24239, rate bounds 4.154% to 6.168%.
+
+Freight BRL 40+ / below 15
+A 575/5909 late, 9.731% [9.001, 10.513]. B 971/21937 late, 4.426% [4.162, 4.707].
+Difference +5.305 percentage points. RR 2.198 [1.991, 2.427]. OR 2.328 [2.091, 2.592].
+Chi-square 249.8016, p 2.8687e-56, Holm p 1.1475e-55.
+A pending 368/6277, rate bounds 9.160% to 15.023%.
+B pending 514/22451, rate bounds 4.325% to 6.614%.
+
+Weight 10+ kg / below 1 kg
+A 370/3899 late, 9.490% [8.609, 10.450]. B 2582/37845 late, 6.823% [6.573, 7.081].
+Difference +2.667 percentage points. RR 1.391 [1.254, 1.543]. OR 1.432 [1.277, 1.605].
+Chi-square 38.2612, p 6.1881e-10, Holm p 1.2376e-09.
+A pending 185/4084, rate bounds 9.060% to 13.590%.
+B pending 1414/39259, rate bounds 6.577% to 10.179%.
+
+Customer RJ / SP
+A 1250/8922 late, 14.010% [13.306, 14.746]. B 1226/28007 late, 4.377% [4.144, 4.623].
+Difference +9.633 percentage points. RR 3.201 [2.969, 3.450]. OR 3.559 [3.276, 3.866].
+Chi-square 1003.7530, p 2.7447e-220, Holm p 1.6468e-219.
+A pending 456/9378, rate bounds 13.329% to 18.192%.
+B pending 609/28616, rate bounds 4.284% to 6.412%.
+
+Multiple sellers / single seller
+A 12/810 late, 1.481% [0.849, 2.572]. B 4935/67467 late, 7.315% [7.121, 7.514].
+Difference -5.833 percentage points. RR 0.203 [0.115, 0.355]. OR 0.191 [0.108, 0.337].
+Chi-square 40.5242, p 1.942e-10, Holm p 5.826e-10.
+A pending 33/843, rate bounds 1.423% to 5.338%.
+B pending 2534/70001, rate bounds 7.050% to 10.670%.
+
+Weekend / weekday
+A 1056/15232 late, 6.933% [6.540, 7.347]. B 3891/53045 late, 7.335% [7.116, 7.560].
+Difference -0.403 percentage points. RR 0.945 [0.885, 1.009]. OR 0.941 [0.877, 1.010].
+Chi-square 2.8528, p 0.091214, Holm p 0.091214.
+A pending 480/15712, rate bounds 6.721% to 9.776%.
+B pending 2087/55132, rate bounds 7.058% to 10.843%.
+
+SENSITIVITY TO MONTH AND SHIPPING GEOGRAPHY
+Mantel-Haenszel RR compares within approval month for interstate vs same state.
+Other contrasts compare within month and seller geography. Shared strata have both groups.
+Compare both ratios on shared strata to distinguish adjustment from a change of sample.
+These are descriptive estimates. Residual confounding and selection bias may remain.
+Contrast | Approval before | Late A / total | Late B / total | Crude RR [95% CI] | Shared n | Shared strata | Shared crude RR | MH RR
+All interstate / same state | 2018-05-01 | 3939/44367 | 1007/23751 | 2.094 [1.958, 2.240] | 68116 | 17 | 2.093 | 2.072
+All interstate / same state | 2018-04-01 | 3904/42199 | 986/21658 | 2.032 [1.899, 2.175] | 63855 | 16 | 2.032 | 2.080
+All interstate / same state | 2018-03-01 | 2931/37884 | 773/19087 | 1.910 [1.768, 2.064] | 56969 | 15 | 1.910 | 1.914
+Freight BRL 40+ / below 15 | 2018-05-01 | 575/5909 | 971/21937 | 2.198 [1.991, 2.427] | 27737 | 33 | 2.211 | 1.513
+Freight BRL 40+ / below 15 | 2018-04-01 | 568/5532 | 958/20289 | 2.175 [1.969, 2.402] | 25721 | 31 | 2.185 | 1.505
+Freight BRL 40+ / below 15 | 2018-03-01 | 437/4833 | 772/18285 | 2.142 [1.913, 2.398] | 23022 | 29 | 2.156 | 1.575
+Weight 10+ kg / below 1 kg | 2018-05-01 | 370/3899 | 2582/37845 | 1.391 [1.254, 1.543] | 41713 | 41 | 1.390 | 1.456
+Weight 10+ kg / below 1 kg | 2018-04-01 | 362/3644 | 2561/35437 | 1.375 [1.238, 1.526] | 39050 | 38 | 1.373 | 1.437
+Weight 10+ kg / below 1 kg | 2018-03-01 | 300/3246 | 1862/31399 | 1.559 [1.387, 1.751] | 34614 | 35 | 1.557 | 1.619
+Customer RJ / SP | 2018-05-01 | 1250/8922 | 1226/28007 | 3.201 [2.969, 3.450] | 36911 | 44 | 3.201 | 3.087
+Customer RJ / SP | 2018-04-01 | 1245/8502 | 1205/25672 | 3.120 [2.893, 3.364] | 34156 | 41 | 3.120 | 3.095
+Customer RJ / SP | 2018-03-01 | 1003/7700 | 935/22702 | 3.163 [2.904, 3.444] | 30384 | 38 | 3.164 | 3.218
+Multiple sellers / single seller | 2018-05-01 | 12/810 | 4935/67467 | 0.203 [0.115, 0.355] | 68116 | 34 | 0.231 | 0.236
+Multiple sellers / single seller | 2018-04-01 | 12/718 | 4879/63280 | 0.217 [0.124, 0.380] | 63855 | 32 | 0.247 | 0.241
+Multiple sellers / single seller | 2018-03-01 | 8/632 | 3696/56467 | 0.193 [0.097, 0.385] | 56969 | 30 | 0.243 | 0.250
+Weekend / weekday | 2018-05-01 | 1056/15232 | 3891/53045 | 0.945 [0.885, 1.009] | 68272 | 47 | 0.945 | 0.885
+Weekend / weekday | 2018-04-01 | 1046/14511 | 3845/49487 | 0.928 [0.869, 0.991] | 63993 | 44 | 0.928 | 0.883
+Weekend / weekday | 2018-03-01 | 767/12882 | 2937/44217 | 0.896 [0.830, 0.968] | 57094 | 41 | 0.897 | 0.850
+
+PASS - cohort and contrast counts reconciled. No validation or test approvals included.

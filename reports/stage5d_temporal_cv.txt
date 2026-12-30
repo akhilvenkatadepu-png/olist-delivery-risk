@@ -1,0 +1,61 @@
+OLIST | Stage 5D | Expanding-window validation, logistic regression
+Python 3.12.10, sklearn 1.8.0, numpy 2.6.0
+Approvals through March 2018 only. No new May validation or final test evaluation.
+Training excludes the preceding approval month. Labels must be observed before each fold starts.
+Validation outcomes are observed until the end of the following month.
+Monthly review capacity = nearest 10% of all eligible approvals, including unresolved orders.
+The pool still conditions on eventual delivery. Real-time availability of extra fields is unverified.
+
+Month        Fit    Score  Observed  Pending   Late      K
+2017-10    22165     4441      4408       33    155    444
+2017-11    26319     7149      6864      285    599    715
+2017-12    30750     5675      5605       70    381    568
+2018-01    37648     6991      6819      172    259    699
+2018-02    43528     6534      6239      295    603    653
+2018-03    50412     7083      6899      184   1187    708
+
+Timing = clock and delay. Geo adds geography. GeoCart adds cart. All also adds catalog.
+Selection: highest mean lower bound on precision at 10%. Equal month weights.
+Lower bound = known late in queue / K. Upper adds all pending in queue. These are not confidence intervals.
+AP and Brier use observed outcomes only. Found and pending are sums over queues, with fractional ties.
+Model               Lower     Upper       AP     Brier      Found   Pending
+Geo C=0.01         15.925%  22.003%  0.14108  0.076031     628.00    244.00
+All C=0.01         15.190%  22.055%  0.13920  0.075907     599.00    275.00
+GeoCart C=0.01     15.090%  21.741%  0.13839  0.075908     596.00    266.00
+Geo C=0.1          14.804%  20.543%  0.13838  0.075882     585.00    231.00
+GeoCart C=0.1      14.753%  21.174%  0.13821  0.075787     584.00    258.00
+All C=0.1          14.642%  21.381%  0.13896  0.075780     580.00    270.00
+GeoCart C=1        14.549%  20.761%  0.13678  0.075861     575.00    249.00
+GeoCart C=10       14.513%  20.749%  0.13605  0.075897     573.00    250.00
+All C=1            14.313%  20.788%  0.13578  0.075891     566.00    260.00
+Geo C=1            14.288%  20.331%  0.13621  0.075957     564.00    243.00
+Geo C=10           14.197%  20.176%  0.13549  0.075994     561.00    240.00
+All C=10           14.167%  20.555%  0.13384  0.075985     561.00    256.00
+Timing C=1         10.893%  14.053%  0.10190  0.077038     427.00    123.00
+
+Provisional leader under this rule: Geo C=0.01
+Each group at its best grid setting, monthly lower-bound precision
+Month          Timing C=1       Geo C=0.01   GeoCart C=0.01       All C=0.01
+2017-10             6.31%            6.76%            4.95%            5.63%
+2017-11            13.29%           12.73%           11.47%           11.19%
+2017-12             9.68%           13.20%           14.08%           13.56%
+2018-01             4.58%            7.44%            6.29%            6.58%
+2018-02            11.03%           22.51%           22.66%           22.97%
+2018-03            20.48%           32.91%           31.07%           31.21%
+
+Leader compared with other groups at their best grid settings:
+vs Timing C=1: mean +5.031 pp, higher in 5/6 months.
+vs GeoCart C=0.01: mean +0.835 pp, higher in 4/6 months.
+vs All C=0.01: mean +0.734 pp, higher in 4/6 months.
+
+Sensitivity: leader after dropping one validation month from the mean (no refitting).
+Without 2017-10: Geo C=0.01
+Without 2017-11: Geo C=0.01
+Without 2017-12: Geo C=0.01
+Without 2018-01: Geo C=0.01
+Without 2018-02: Geo C=0.01
+Without 2018-03: Geo C=0.01
+
+Development results only. Earlier May comparisons informed the shortlist.
+No production features confirmed, no calibration, no final model fit and no deployment.
+PASS | Six folds and 78 fits completed. Existing model and holdout preserved.
